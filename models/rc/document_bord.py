@@ -1,0 +1,22 @@
+from datetime import datetime, date, time
+	
+from sqlalchemy import (
+	Column, Integer, BigInteger, String, Text, 
+	DateTime, Date, Time, DateTime, Boolean, JSON, 
+	Enum, ForeignKey, func, text, inspect
+)
+from sqlalchemy.orm import MappedColumn, relationship, mapped_column
+from ..db import Base
+
+class DocumentBord(Base):
+	__tablename__ = 'document_bords'
+
+	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
+	typeDocument: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	numeroDocument: MappedColumn[str] = mapped_column(String(225) , nullable = False)
+	dateEmission: MappedColumn[date] = mapped_column(Date , nullable = False)
+	dateExpiration: MappedColumn[date] = mapped_column(Date , nullable = False)
+	organismeEmetteur: MappedColumn[date] = mapped_column(Date , nullable = False)
+	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
+	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
+	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)

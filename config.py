@@ -5,16 +5,14 @@ env = Env()
 env.read_env()
 
 app = {
-    'API_PREFIX': environ.get('APP_API_PREFIX')
+    'API_PREFIX': environ.get('APP_API_PREFIX', '/api')
 }
 
 db = {
-    'HOST': environ.get('DB_HOST', 'localhost'),
-    'USERNAME': environ.get('USERNAME', 'root'),
+    'HOST': environ.get('DB_HOST', ''),
+    'USERNAME': environ.get('USERNAME', ''),
     'PASSWORD': environ.get('PASSWORD', ''),
     'DATABASE': environ.get('DATABASE', ''),
-    'POOL_SIZE': environ.get('DB_POOL_SIZE', 100),
-    'MAX_OVERFLOW': environ.get('DB_MAX_OVERFLOW', 10)
 }
 
 mail = {

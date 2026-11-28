@@ -1,155 +1,238 @@
 from sqlalchemy.orm import relationship
+
 from .db import mapper_registry
+from .models.profile import Profile
+from .models.workflow_type import WorkflowType
+from .models.step import Step
+from .models.workflow import Workflow
+from .models.step import Step
+from .models.profile import Profile
+from .models.step import Step
+from .models.condition_validation_step import ConditionValidationStep
+from .models.task import Task
+from .models.category import Category
+from .models.demandestep import Demandestep
+from .models.demande import Demande
+from .models.demarche import Demarche
+from .models.demande import Demande
+from .models.step import Step
+from .models.user import User
+from .models.payment import Payment
+from .models.family import Family
+from .models.parentDemarche import ParentDemarche
+from .models.family import Family
+from .models.demandestep import Demandestep
+from .models.category import Category
+from .models.user import User
+from .models.article import Article
 
-from .common_features.role.model import Role
-from .common_features.audit_log.model import AuditLog
-from .common_features.notification.model import Notification
-from .common_features.user.model import User
+from .models.client import Client
+from .models.client import Client
+from .models.client import Client
+from .models.navire import Navire
+from .models.demande_visite import DemandeVisite
+from .models.navire import Navire
+from .models.visite import Visite
+from .models.utilisateur import Utilisateur
+from .models.visite import Visite
+from .models.utilisateur import Utilisateur
+from .models.navire import Navire
+from .models.controle import Controle
+from .models.utilisateur import Utilisateur
+from .models.controle import Controle
+from .models.utilisateur import Utilisateur
+from .models.rapport_visite import RapportVisite
+from .models.client import Client
+from .models.demande_permis import DemandePermis
+from .models.eleve import Eleve
+from .models.demande_permis import DemandePermis
+from .models.examen import Examen
+from .models.utilisateur import Utilisateur
+from .models.examen import Examen
+from .models.utilisateur import Utilisateur
+from .models.examen import Examen
+from .models.dossier_permis import DossierPermis
+from .models.dossier_permis import DossierPermis
+from .models.examen import Examen
 
-from .RC.rc_acteur.model import RCActeur
-from .RC.rc_engin_flottant.model import RCEnginFlottant
-from .RC.rc_pays.model import RCPays
-from .RC.rc_type_engin.model import RCTypeEngin
-from .RC.rc_certificat.model import RCCertificat
-from .RC.rc_equipement.model import RCEquipement
-from .RC.rc_historique_propriete.model import RCHistoriquePropriete
-from .RC.rc_port.model import RCPort
+from .models.classification import Classification
+from .models.classification import Classification
+from .models.classification import Classification
+from .models.representant import Representant
+from .models.classification import Classification
+from .models.proprietaire import Proprietaire
+from .models.operateur import Operateur
+from .models.classification import Classification
 
-from .RE.re_mode_paiement.model import REModePaiement
-from .RE.re_historique_relance.model import REHistoriqueRelance
-from .RE.re_paiement.model import REPaiement
-from .RE.re_remise.model import RERemise
+from .models.ordre_recette import OrdreRecette
+from .models.ordre_recette import OrdreRecette
+from .models.ordre_recette import OrdreRecette
+from .models.ordre_recette import OrdreRecette
+from .models.ordre_recette import OrdreRecette
+from .models.ordre_recette import OrdreRecette
+from .models.payment_type import PaymentType
 
-from .GU.gu_demande.model import GUDemande
-from .GU.gu_type_demande.model import GUTypeDemande
-from .GU.gu_statut_demande.model import GUStatutDemande
-from .GU.gu_commentaire.model import GUCommentaire
-from .GU.gu_historique.model import GUHistorique
-from .GU.gu_transaction.model import GUTransaction
-from .GU.gu_workflow.model import GUWorkflow
-
-from .IN.in_inspection.model import INInspection
-from .IN.in_checklist.model import INChecklist
-from .IN.in_type_controle.model import INTypeControle
-from .IN.in_equipe_inspection.model import INEquipeInspection
-from .IN.in_non_conformite.model import INNonConformite
-from .IN.in_planification.model import INPlanification
-from .IN.in_resultat_item.model import INResultatItem
-
-from .RE.re_ordre_recette.model import REOrdreRecette
-from .RE.re_relance.model import RERelance
-from .RE.re_ordre_recette.model import REOrdreRecette
-
-from .ED.ed_api.model import EDApi
-
-from .ED.ed_abonnement.model import EDAbonnement
-from .ED.ed_log_echange.model import EDLogEchange
-from .ED.ed_politique_acces.model import EDPolitiqueAcces
+from .models.user import User
+from .models.user import User
+from .models.user import User
+from .models.account import Account
+from .models.profile import Profile
+from .models.company_info import CompanyInfo
+from .models.profile import Profile
+from .models.profile import Profile
+from .models.company_info import CompanyInfo
 
 
+Profile.profiles = relationship('Profile', order_by = Profile.id, back_populates = 'profile')
 
-Role.users = relationship('User', order_by = User.id, back_populates = 'role')
+Step.steps = relationship('Step', order_by = Step.id, back_populates = 'step')
 
-RCActeur.users = relationship('User', order_by = User.id, back_populates = 'rc_acteur')
+Workflow.steps = relationship('Step', order_by = Step.id, back_populates = 'workflow')
 
-User.notifications = relationship('Notification', order_by = Notification.id, back_populates = 'user')
+Step.config_assignations = relationship('ConfigAssignation', order_by = ConfigAssignation.id, back_populates = 'step')
 
-User.audit_logs = relationship('AuditLog', order_by = AuditLog.id, back_populates = 'user')
+Profile.config_assignations = relationship('ConfigAssignation', order_by = ConfigAssignation.id, back_populates = 'profile')
 
-RCEnginFlottant.rc_equipements = relationship('RCEquipement', order_by = RCEquipement.id, back_populates = 'rc_engin_flottant')
+Step.condition_validation_steps = relationship('ConditionValidationStep', order_by = ConditionValidationStep.id, back_populates = 'step')
 
-RCPays.rc_ports = relationship('RCPort', order_by = RCPort.id, back_populates = 'rc_pays')
+ConditionValidationStep.condition_validation_steps = relationship('ConditionValidationStep', order_by = ConditionValidationStep.id, back_populates = 'condition_validation_step')
 
-RCEnginFlottant.rc_certificats = relationship('RCCertificat', order_by = RCCertificat.id, back_populates = 'rc_engin_flottant')
+Task.tasks = relationship('Task', order_by = Task.id, back_populates = 'task')
 
-RCActeur.rc_historique_proprietes = relationship('RCHistoriquePropriete', order_by = RCHistoriquePropriete.id, back_populates = 'rc_acteur')
+Category.categorys = relationship('Category', order_by = Category.id, back_populates = 'category')
 
-RCEnginFlottant.rc_historique_proprietes = relationship('RCHistoriquePropriete', order_by = RCHistoriquePropriete.id, back_populates = 'rc_engin_flottant')
+Demandestep.validatorsteps = relationship('ValidatorStep', order_by = ValidatorStep.id, back_populates = 'demandestep')
 
-RCTypeEngin.rc_engin_flottants = relationship('RCEnginFlottant', order_by = RCEnginFlottant.id, back_populates = 'rc_type_engin')
+Demande.demandesteps = relationship('DemandeStep', order_by = DemandeStep.id, back_populates = 'demande')
 
-RCPays.rc_engin_flottants = relationship('RCEnginFlottant', order_by = RCEnginFlottant.id, back_populates = 'rc_pays')
+Demarche.demandes = relationship('Demande', order_by = Demande.id, back_populates = 'demarche')
 
-RCActeur.rc_engin_flottants = relationship('RCEnginFlottant', order_by = RCEnginFlottant.id, back_populates = 'rc_acteur')
+Demande.demandes = relationship('Demande', order_by = Demande.id, back_populates = 'demande')
 
-REModePaiement.gu_transactions = relationship('GUTransaction', order_by = GUTransaction.id, back_populates = 're_mode_paiement')
+Step.demandes = relationship('Demande', order_by = Demande.id, back_populates = 'step')
 
-GUDemande.gu_transactions = relationship('GUTransaction', order_by = GUTransaction.id, back_populates = 'gu_demande')
+User.demandes = relationship('Demande', order_by = Demande.id, back_populates = 'user')
 
-User.gu_transactions = relationship('GUTransaction', order_by = GUTransaction.id, back_populates = 'user')
+Family.demarches = relationship('Demarche', order_by = Demarche.id, back_populates = 'family')
 
-Role.gu_workflows = relationship('GUWorkflow', order_by = GUWorkflow.id, back_populates = 'role')
+ParentDemarche.demarches = relationship('Demarche', order_by = Demarche.id, back_populates = 'parentDemarche')
 
-GUTypeDemande.gu_workflows = relationship('GUWorkflow', order_by = GUWorkflow.id, back_populates = 'gu_type_demande')
+Family.familys = relationship('Family', order_by = Family.id, back_populates = 'family')
 
-User.gu_commentaires = relationship('GUCommentaire', order_by = GUCommentaire.id, back_populates = 'user')
+Demandestep.documents = relationship('Document', order_by = Document.id, back_populates = 'demandestep')
 
-GUDemande.gu_commentaires = relationship('GUCommentaire', order_by = GUCommentaire.id, back_populates = 'gu_demande')
+Category.articles = relationship('Article', order_by = Article.id, back_populates = 'category')
 
-User.gu_historiques = relationship('GUHistorique', order_by = GUHistorique.id, back_populates = 'user')
+User.articles = relationship('Article', order_by = Article.id, back_populates = 'user')
 
-GUDemande.gu_historiques = relationship('GUHistorique', order_by = GUHistorique.id, back_populates = 'gu_demande')
+Article.articles = relationship('Article', order_by = Article.id, back_populates = 'article')
 
-GUTypeDemande.gu_demandes = relationship('GUDemande', order_by = GUDemande.id, back_populates = 'gu_type_demande')
+Client.eleves = relationship('Eleve', order_by = Eleve.id, back_populates = 'client')
 
-GUStatutDemande.gu_demandes = relationship('GUDemande', order_by = GUDemande.id, back_populates = 'gu_statut_demande')
+Client.navires = relationship('Navire', order_by = Navire.id, back_populates = 'client')
 
-RCActeur.gu_demandes = relationship('GUDemande', order_by = GUDemande.id, back_populates = 'rc_acteur')
+Client.demande_visites = relationship('DemandeVisite', order_by = DemandeVisite.id, back_populates = 'client')
 
-RCEnginFlottant.gu_demandes = relationship('GUDemande', order_by = GUDemande.id, back_populates = 'rc_engin_flottant')
+Navire.demande_visites = relationship('DemandeVisite', order_by = DemandeVisite.id, back_populates = 'navire')
 
-INInspection.in_resultat_items = relationship('INResultatItem', order_by = INResultatItem.id, back_populates = 'in_inspection')
+DemandeVisite.visites = relationship('Visite', order_by = Visite.id, back_populates = 'demande_visite')
 
-RCTypeEngin.in_checklists = relationship('INChecklist', order_by = INChecklist.id, back_populates = 'rc_type_engin')
+Navire.visites = relationship('Visite', order_by = Visite.id, back_populates = 'navire')
 
-INInspection.in_non_conformites = relationship('INNonConformite', order_by = INNonConformite.id, back_populates = 'in_inspection')
+Visite.affectation_visites = relationship('AffectationVisite', order_by = AffectationVisite.id, back_populates = 'visite')
 
-User.in_non_conformites = relationship('INNonConformite', order_by = INNonConformite.id, back_populates = 'user')
+Utilisateur.affectation_visites = relationship('AffectationVisite', order_by = AffectationVisite.id, back_populates = 'utilisateur')
 
-RCEnginFlottant.in_planifications = relationship('INPlanification', order_by = INPlanification.id, back_populates = 'rc_engin_flottant')
+Visite.rapport_visites = relationship('RapportVisite', order_by = RapportVisite.id, back_populates = 'visite')
 
-INChecklist.in_planifications = relationship('INPlanification', order_by = INPlanification.id, back_populates = 'in_checklist')
+Utilisateur.rapport_visites = relationship('RapportVisite', order_by = RapportVisite.id, back_populates = 'utilisateur')
 
-User.in_equipe_inspections = relationship('INEquipeInspection', order_by = INEquipeInspection.id, back_populates = 'user')
+Navire.controles = relationship('Controle', order_by = Controle.id, back_populates = 'navire')
 
-INTypeControle.in_inspections = relationship('INInspection', order_by = INInspection.id, back_populates = 'in_type_controle')
+Controle.rapport_controles = relationship('RapportControle', order_by = RapportControle.id, back_populates = 'controle')
 
-INEquipeInspection.in_inspections = relationship('INInspection', order_by = INInspection.id, back_populates = 'in_equipe_inspection')
+Utilisateur.rapport_controles = relationship('RapportControle', order_by = RapportControle.id, back_populates = 'utilisateur')
 
-RCEnginFlottant.in_inspections = relationship('INInspection', order_by = INInspection.id, back_populates = 'rc_engin_flottant')
+Controle.affectation_controles = relationship('AffectationControle', order_by = AffectationControle.id, back_populates = 'controle')
 
-User.in_inspections = relationship('INInspection', order_by = INInspection.id, back_populates = 'user')
+Utilisateur.affectation_controles = relationship('AffectationControle', order_by = AffectationControle.id, back_populates = 'utilisateur')
 
-RCActeur.re_ordre_recettes = relationship('REOrdreRecette', order_by = REOrdreRecette.id, back_populates = 'rc_acteur')
+RapportVisite.non_conformites = relationship('NonConformite', order_by = NonConformite.id, back_populates = 'rapport_visite')
 
-REOrdreRecette.re_relances = relationship('RERelance', order_by = RERelance.id, back_populates = 're_ordre_recette')
+Client.demande_permiss = relationship('DemandePermis', order_by = DemandePermis.id, back_populates = 'client')
 
-User.re_relances = relationship('RERelance', order_by = RERelance.id, back_populates = 'user')
+DemandePermis.dossier_permiss = relationship('DossierPermis', order_by = DossierPermis.id, back_populates = 'demande_permis')
 
-REOrdreRecette.re_remises = relationship('RERemise', order_by = RERemise.id, back_populates = 're_ordre_recette')
+Eleve.dossier_permiss = relationship('DossierPermis', order_by = DossierPermis.id, back_populates = 'eleve')
 
-User.re_remises = relationship('RERemise', order_by = RERemise.id, back_populates = 'user')
+DemandePermis.examens = relationship('Examen', order_by = Examen.id, back_populates = 'demande_permis')
 
-RERelance.re_historique_relances = relationship('REHistoriqueRelance', order_by = REHistoriqueRelance.id, back_populates = 're_relance')
+Examen.affectation_examens = relationship('AffectationExamen', order_by = AffectationExamen.id, back_populates = 'examen')
 
-User.re_historique_relances = relationship('REHistoriqueRelance', order_by = REHistoriqueRelance.id, back_populates = 'user')
+Utilisateur.affectation_examens = relationship('AffectationExamen', order_by = AffectationExamen.id, back_populates = 'utilisateur')
 
-REOrdreRecette.re_paiements = relationship('REPaiement', order_by = REPaiement.id, back_populates = 're_ordre_recette')
+Examen.rapport_examens = relationship('RapportExamen', order_by = RapportExamen.id, back_populates = 'examen')
 
-User.re_paiements = relationship('REPaiement', order_by = REPaiement.id, back_populates = 'user')
+Utilisateur.rapport_examens = relationship('RapportExamen', order_by = RapportExamen.id, back_populates = 'utilisateur')
 
-REModePaiement.re_paiements = relationship('REPaiement', order_by = REPaiement.id, back_populates = 're_mode_paiement')
+Examen.inscription_examens = relationship('InscriptionExamen', order_by = InscriptionExamen.id, back_populates = 'examen')
 
-EDApi.ed_log_echanges = relationship('EDLogEchange', order_by = EDLogEchange.id, back_populates = 'ed_api')
+DossierPermis.inscription_examens = relationship('InscriptionExamen', order_by = InscriptionExamen.id, back_populates = 'dossier_permis')
 
-User.ed_log_echanges = relationship('EDLogEchange', order_by = EDLogEchange.id, back_populates = 'user')
+DossierPermis.permiss = relationship('Permis', order_by = Permis.id, back_populates = 'dossier_permis')
 
-EDApi.ed_abonnements = relationship('EDAbonnement', order_by = EDAbonnement.id, back_populates = 'ed_api')
+Examen.permiss = relationship('Permis', order_by = Permis.id, back_populates = 'examen')
 
-RCActeur.ed_abonnements = relationship('EDAbonnement', order_by = EDAbonnement.id, back_populates = 'rc_acteur')
 
-EDApi.ed_politique_access = relationship('EDPolitiqueAcces', order_by = EDPolitiqueAcces.id, back_populates = 'ed_api')
+Classification.personnes = relationship('Personne', order_by = Personne.id, back_populates = 'classification')
 
-Role.ed_politique_access = relationship('EDPolitiqueAcces', order_by = EDPolitiqueAcces.id, back_populates = 'role')
+Classification.personne_physiques = relationship('PersonnePhysique', order_by = PersonnePhysique.id, back_populates = 'classification')
+
+Classification.personne_morales = relationship('PersonneMorale', order_by = PersonneMorale.id, back_populates = 'classification')
+
+Representant.representants = relationship('Representant', order_by = Representant.id, back_populates = 'representant')
+
+Classification.engins = relationship('Engin', order_by = Engin.id, back_populates = 'classification')
+
+Proprietaire.engins = relationship('Engin', order_by = Engin.id, back_populates = 'proprietaire')
+
+Operateur.engins = relationship('Engin', order_by = Engin.id, back_populates = 'operateur')
+
+Classification.classifications = relationship('Classification', order_by = Classification.id, back_populates = 'classification')
+
+
+OrdreRecette.notifications = relationship('Notification', order_by = Notification.id, back_populates = 'ordre_recette')
+
+OrdreRecette.suivi_workflows = relationship('SuiviWorkflow', order_by = SuiviWorkflow.id, back_populates = 'ordre_recette')
+
+OrdreRecette.piece_jointes = relationship('PieceJointe', order_by = PieceJointe.id, back_populates = 'ordre_recette')
+
+OrdreRecette.creances = relationship('Creance', order_by = Creance.id, back_populates = 'ordre_recette')
+
+OrdreRecette.reglements = relationship('Reglement', order_by = Reglement.id, back_populates = 'ordre_recette')
+
+OrdreRecette.reclamations = relationship('Reclamation', order_by = Reclamation.id, back_populates = 'ordre_recette')
+
+PaymentType.payment_type_fields = relationship('PaymentTypeField', order_by = PaymentTypeField.id, back_populates = 'payment_type')
+
+
+User.account_roles = relationship('AccountRole', order_by = AccountRole.id, back_populates = 'user')
+
+User.authoritys = relationship('Authority', order_by = Authority.id, back_populates = 'user')
+
+User.profiles = relationship('Profile', order_by = Profile.id, back_populates = 'user')
+
+Account.company_infos = relationship('CompanyInfo', order_by = CompanyInfo.id, back_populates = 'account')
+
+Profile.contacts = relationship('Contact', order_by = Contact.id, back_populates = 'profile')
+
+CompanyInfo.contacts = relationship('Contact', order_by = Contact.id, back_populates = 'company_info')
+
+Profile.documents = relationship('Document', order_by = Document.id, back_populates = 'profile')
+
+Profile.filiations = relationship('Filiation', order_by = Filiation.id, back_populates = 'profile')
+
+CompanyInfo.banks = relationship('Bank', order_by = Bank.id, back_populates = 'company_info')
+
 
 mapper_registry.configure()

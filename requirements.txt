@@ -1,3 +1,4 @@
+pytest
 blinker
 certifi
 cffi
