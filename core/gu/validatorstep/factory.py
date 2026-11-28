@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.validatorstep import ValidatorStep
+from ....models.gu.validatorstep import ValidatorStep
 from .abstraction import IValidatorStepFactory
 from .entity import ValidatorStepEntity
 

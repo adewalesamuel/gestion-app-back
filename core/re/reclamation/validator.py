@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.reclamation import ReclamationSchema
+from ....schemas.re.reclamation import ReclamationSchema
 from .abstraction import IReclamationValidator
 from .entity import ReclamationEntity
 

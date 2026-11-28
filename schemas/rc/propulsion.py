@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.propulsion import Propulsion
+from ...models.rc.propulsion import Propulsion
 
 class PropulsionSchema(SQLAlchemySchema):
 	class Meta:
@@ -20,14 +20,8 @@ class PropulsionSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	nombreMoteurs = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	puissanceTotale = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	nombreMoteurs = auto_field(required=True)
+	puissanceTotale = auto_field(required=True)
 	carburant = auto_field(
 		validate=validate.Length(max=225),
 		required=True

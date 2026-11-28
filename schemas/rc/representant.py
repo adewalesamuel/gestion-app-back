@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.representant import Representant
+from ...models.rc.representant import Representant
 
 class RepresentantSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class RepresentantSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	representant_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	representant_id = auto_field(required=True)
 	fonction = auto_field(
 		validate=validate.Length(max=225),
 		required=True

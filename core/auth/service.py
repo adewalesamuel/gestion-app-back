@@ -3,8 +3,8 @@ from werkzeug.exceptions import NotFound, Unauthorized, UnprocessableEntity
 
 from ...libs.abstraction import IStatelessSessionManager, ICryptography
 from ...core.auth.entity import AuthEntity
-from ...core.user.abstraction import IUserRepository
-from ...core.user.entity import UserEntity
+from ...core.um.user.abstraction import IUserRepository
+from ...core.um.user.entity import UserEntity
 from .entity import LoginEntity, RegisterEntity
 from .abstraction import IAuthService
 # from ...core.role.model import Role
@@ -28,10 +28,12 @@ class AuthService(IAuthService):
         user = self.user_repository.save(
             UserEntity(
                 id=None,
-                first_name=validated.first_name,
-                last_name=validated.last_name,
+                username=validated.username,
                 email=validated.email,
-                password=self.crypto.encrypt(validated.password or ''),
+                passowrd=self.crypto.encrypt(validated.passowrd or ''),
+                full_name=None,
+                status=None,
+                metadata_=None,
                 created_at=None,
                 updated_at=None,
                 deleted_at=None,
@@ -49,7 +51,7 @@ class AuthService(IAuthService):
         if (user is None or 
             self.crypto.is_matching(
                 validated.password or '', 
-                user.password or ''
+                user.passowrd or ''
             ) is False
         ): raise Unauthorized('incorrect email or password')
 

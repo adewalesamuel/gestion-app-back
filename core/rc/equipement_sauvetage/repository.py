@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.equipement_sauvetage import EquipementSauvetage
+from ....models.rc.equipement_sauvetage import EquipementSauvetage
 from .abstraction import IEquipementSauvetageFactory, IEquipementSauvetageRepository
 from .entity import EquipementSauvetageEntity
 

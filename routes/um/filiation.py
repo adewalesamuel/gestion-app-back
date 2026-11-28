@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.filiation.factory import FiliationFactory
-from ..core.filiation.validator import FiliationValidator
-from ..core.filiation.repository import FiliationRepository
-from ..core.filiation.serializer import FiliationSerializer
-from ..core.filiation.service import FiliationService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.filiation.factory import FiliationFactory
+from ...core.um.filiation.validator import FiliationValidator
+from ...core.um.filiation.repository import FiliationRepository
+from ...core.um.filiation.serializer import FiliationSerializer
+from ...core.um.filiation.service import FiliationService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/filiations'
 route = Blueprint(
@@ -31,7 +31,7 @@ filiation_service = FiliationService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-filiation')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-filiation')
 def store(auth: AuthEntity | None):
 	validated = filiation_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-filiation')
 def show(auth: AuthEntity | None, id: int): 
 	filiation = filiation_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-filiation')
 def update(auth: AuthEntity | None, id: int):
 	validated = filiation_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-filiation')
 def delete(auth: AuthEntity | None, id: int): 
 	filiation = filiation_service.delete(id)

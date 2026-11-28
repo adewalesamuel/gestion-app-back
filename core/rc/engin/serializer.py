@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.engin import EnginSchema
+from ....schemas.rc.engin import EnginSchema
 from .abstraction import IEnginFactory, IEnginSerializer
 from .entity import EnginEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.equipement_sauvetage import EquipementSauvetage
+from ....models.rc.equipement_sauvetage import EquipementSauvetage
 from .abstraction import IEquipementSauvetageFactory
 from .entity import EquipementSauvetageEntity
 

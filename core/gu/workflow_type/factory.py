@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.workflow_type import WorkflowType
+from ....models.gu.workflow_type import WorkflowType
 from .abstraction import IWorkflowTypeFactory
 from .entity import WorkflowTypeEntity
 

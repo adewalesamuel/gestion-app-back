@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.personne import PersonneSchema
+from ....schemas.rc.personne import PersonneSchema
 from .abstraction import IPersonneValidator
 from .entity import PersonneEntity
 

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.investissement import Investissement
+from ....models.rc.investissement import Investissement
 from .entity import InvestissementEntity
 
 class IInvestissementFactory(ABC):

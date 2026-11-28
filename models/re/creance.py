@@ -6,7 +6,8 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
+from ...core.re.enum import ClaimType, Currency, ClaimStatus
 
 class Creance(Base):
 	__tablename__ = 'creances'
@@ -15,13 +16,13 @@ class Creance(Base):
 	ordre_recette_id: MappedColumn[int] = mapped_column(BigInteger, ForeignKey('ordre_recettes.id', ondelete='CASCADE'), nullable = False)
 	ordre_recette = relationship('OrdreRecette', back_populates = 'creances')
 	numeroOrdre: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	typeCreance: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	typeCreance: MappedColumn[str] = mapped_column(Enum(ClaimType) , nullable = False)
 	montantInitial: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	montantPaye: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	montantRestant: MappedColumn[int] = mapped_column(Integer , nullable = False)
-	devise: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	devise: MappedColumn[str] = mapped_column(Enum(Currency) , nullable = False)
 	dateEcheance: MappedColumn[date] = mapped_column(Date , nullable = False)
-	statut: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	statut: MappedColumn[str] = mapped_column(Enum(ClaimStatus) , nullable = False)
 	dateCreation: MappedColumn[date] = mapped_column(Date , nullable = False)
 	joursDeRetard: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	tauxPaiement: MappedColumn[int] = mapped_column(Integer , nullable = False)

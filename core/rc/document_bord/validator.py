@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.document_bord import DocumentBordSchema
+from ....schemas.rc.document_bord import DocumentBordSchema
 from .abstraction import IDocumentBordValidator
 from .entity import DocumentBordEntity
 

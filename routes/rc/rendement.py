@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.rendement.factory import RendementFactory
-from ..core.rendement.validator import RendementValidator
-from ..core.rendement.repository import RendementRepository
-from ..core.rendement.serializer import RendementSerializer
-from ..core.rendement.service import RendementService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.rendement.factory import RendementFactory
+from ...core.rc.rendement.validator import RendementValidator
+from ...core.rc.rendement.repository import RendementRepository
+from ...core.rc.rendement.serializer import RendementSerializer
+from ...core.rc.rendement.service import RendementService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/rendements'
 route = Blueprint(
@@ -31,7 +31,7 @@ rendement_service = RendementService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-rendement')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-rendement')
 def store(auth: AuthEntity | None):
 	validated = rendement_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-rendement')
 def show(auth: AuthEntity | None, id: int): 
 	rendement = rendement_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-rendement')
 def update(auth: AuthEntity | None, id: int):
 	validated = rendement_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-rendement')
 def delete(auth: AuthEntity | None, id: int): 
 	rendement = rendement_service.delete(id)

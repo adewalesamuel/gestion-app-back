@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.profile import Profile
+from ....models.um.profile import UM_Profile
 from .abstraction import IProfileFactory
 from .entity import ProfileEntity
 
@@ -9,7 +9,7 @@ class ProfileFactory(IProfileFactory):
 	def __int__(self):
 		pass
 
-	def entity_to_model(self, profile: ProfileEntity) -> Profile:
+	def entity_to_model(self, profile: ProfileEntity) -> UM_Profile:
 		return Profile(
 			id=profile.id,
 			user_id=profile.user_id,
@@ -32,7 +32,7 @@ class ProfileFactory(IProfileFactory):
 			deleted_at=self.parse_str_to_date(profile.deleted_at),
 		)
 
-	def model_to_entity(self, model: Profile) -> ProfileEntity:
+	def model_to_entity(self, model: UM_Profile) -> ProfileEntity:
 		return ProfileEntity(
 			id=model.id,
 			user_id=model.user_id,

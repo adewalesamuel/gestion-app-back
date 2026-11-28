@@ -4,7 +4,6 @@ from dataclasses import dataclass
 class DemandeEntity:
 	id: int | None
 	demarche_id: int | None
-	demande_id: int | None
 	step_id: int | None
 	user_id: int | None
 	code: str | None

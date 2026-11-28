@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.engin import Engin
+from ....models.rc.engin import Engin
 from .abstraction import IEnginFactory
 from .entity import EnginEntity
 

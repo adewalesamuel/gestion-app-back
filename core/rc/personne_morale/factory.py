@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.personne_morale import PersonneMorale
+from ....models.rc.personne_morale import PersonneMorale
 from .abstraction import IPersonneMoraleFactory
 from .entity import PersonneMoraleEntity
 

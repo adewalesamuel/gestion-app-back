@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.article import Article
+from ....models.gu.article import Article
 from .abstraction import IArticleFactory, IArticleRepository
 from .entity import ArticleEntity
 
@@ -157,7 +157,6 @@ class ArticleRepository(IArticleRepository):
 		
 		model.category_id = article.category_id or model.category_id
 		model.user_id = article.user_id or model.user_id
-		model.article_id = article.article_id or model.article_id
 		model.image = article.image or model.image
 		model.title = article.title or model.title
 		model.description = article.description or model.description
@@ -188,7 +187,6 @@ class ArticleRepository(IArticleRepository):
 		
 		model.category_id = article.category_id or model.category_id
 		model.user_id = article.user_id or model.user_id
-		model.article_id = article.article_id or model.article_id
 		model.image = article.image or model.image
 		model.title = article.title or model.title
 		model.description = article.description or model.description

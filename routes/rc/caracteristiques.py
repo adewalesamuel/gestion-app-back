@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.caracteristiques.factory import CaracteristiquesFactory
-from ..core.caracteristiques.validator import CaracteristiquesValidator
-from ..core.caracteristiques.repository import CaracteristiquesRepository
-from ..core.caracteristiques.serializer import CaracteristiquesSerializer
-from ..core.caracteristiques.service import CaracteristiquesService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.caracteristiques.factory import CaracteristiquesFactory
+from ...core.rc.caracteristiques.validator import CaracteristiquesValidator
+from ...core.rc.caracteristiques.repository import CaracteristiquesRepository
+from ...core.rc.caracteristiques.serializer import CaracteristiquesSerializer
+from ...core.rc.caracteristiques.service import CaracteristiquesService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/caracteristiquess'
 route = Blueprint(
@@ -31,7 +31,7 @@ caracteristiques_service = CaracteristiquesService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-caracteristiques')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-caracteristiques')
 def store(auth: AuthEntity | None):
 	validated = caracteristiques_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-caracteristiques')
 def show(auth: AuthEntity | None, id: int): 
 	caracteristiques = caracteristiques_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-caracteristiques')
 def update(auth: AuthEntity | None, id: int):
 	validated = caracteristiques_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-caracteristiques')
 def delete(auth: AuthEntity | None, id: int): 
 	caracteristiques = caracteristiques_service.delete(id)

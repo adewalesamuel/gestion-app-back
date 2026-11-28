@@ -4,7 +4,6 @@ from dataclasses import dataclass
 class DemarcheEntity:
 	id: int | None
 	family_id: int | None
-	parentDemarche_id: int | None
 	code: str | None
 	title: str | None
 	price: int | None

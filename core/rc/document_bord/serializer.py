@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.document_bord import DocumentBordSchema
+from ....schemas.rc.document_bord import DocumentBordSchema
 from .abstraction import IDocumentBordFactory, IDocumentBordSerializer
 from .entity import DocumentBordEntity
 

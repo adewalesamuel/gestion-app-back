@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.piece_jointe import PieceJointeSchema
+from ....schemas.re.piece_jointe import PieceJointeSchema
 from .abstraction import IPieceJointeValidator
 from .entity import PieceJointeEntity
 

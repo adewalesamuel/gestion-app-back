@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.permission.factory import PermissionFactory
-from ..core.permission.validator import PermissionValidator
-from ..core.permission.repository import PermissionRepository
-from ..core.permission.serializer import PermissionSerializer
-from ..core.permission.service import PermissionService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.permission.factory import PermissionFactory
+from ...core.um.permission.validator import PermissionValidator
+from ...core.um.permission.repository import PermissionRepository
+from ...core.um.permission.serializer import PermissionSerializer
+from ...core.um.permission.service import PermissionService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/permissions'
 route = Blueprint(
@@ -31,7 +31,7 @@ permission_service = PermissionService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-permission')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-permission')
 def store(auth: AuthEntity | None):
 	validated = permission_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-permission')
 def show(auth: AuthEntity | None, id: int): 
 	permission = permission_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-permission')
 def update(auth: AuthEntity | None, id: int):
 	validated = permission_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-permission')
 def delete(auth: AuthEntity | None, id: int): 
 	permission = permission_service.delete(id)

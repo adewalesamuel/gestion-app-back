@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.reclamation import Reclamation
+from ...models.re.reclamation import Reclamation
 
 class ReclamationSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class ReclamationSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	ordre_recette_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	ordre_recette_id = auto_field(required=True)
 	numeroReclamation = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -40,10 +37,7 @@ class ReclamationSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	statut = auto_field(
 		validate=validate.Length(max=225),
 		required=True

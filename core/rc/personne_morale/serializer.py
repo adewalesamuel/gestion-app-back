@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.personne_morale import PersonneMoraleSchema
+from ....schemas.rc.personne_morale import PersonneMoraleSchema
 from .abstraction import IPersonneMoraleFactory, IPersonneMoraleSerializer
 from .entity import PersonneMoraleEntity
 

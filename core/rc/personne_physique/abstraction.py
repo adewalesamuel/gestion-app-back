@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.personne_physique import PersonnePhysique
+from ....models.rc.personne_physique import PersonnePhysique
 from .entity import PersonnePhysiqueEntity
 
 class IPersonnePhysiqueFactory(ABC):

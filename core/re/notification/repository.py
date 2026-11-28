@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.notification import Notification
+from ....models.re.notification import Notification
 from .abstraction import INotificationFactory, INotificationRepository
 from .entity import NotificationEntity
 

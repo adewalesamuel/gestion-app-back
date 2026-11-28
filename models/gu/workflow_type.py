@@ -6,7 +6,7 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
 
 class WorkflowType(Base):
 	__tablename__ = 'workflow_types'

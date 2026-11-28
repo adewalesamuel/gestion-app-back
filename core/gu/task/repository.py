@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.task import Task
+from ....models.gu.task import Task
 from .abstraction import ITaskFactory, ITaskRepository
 from .entity import TaskEntity
 

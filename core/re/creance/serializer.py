@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.creance import CreanceSchema
+from ....schemas.re.creance import CreanceSchema
 from .abstraction import ICreanceFactory, ICreanceSerializer
 from .entity import CreanceEntity
 

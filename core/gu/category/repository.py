@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.category import Category
+from ....models.gu.category import Category
 from .abstraction import ICategoryFactory, ICategoryRepository
 from .entity import CategoryEntity
 

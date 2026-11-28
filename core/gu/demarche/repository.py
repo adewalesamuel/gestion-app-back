@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.demarche import Demarche
+from ....models.gu.demarche import Demarche
 from .abstraction import IDemarcheFactory, IDemarcheRepository
 from .entity import DemarcheEntity
 
@@ -84,7 +84,6 @@ class DemarcheRepository(IDemarcheRepository):
 		model = self.model()
 		
 		model.family_id = demarche.family_id or model.family_id
-		model.parentDemarche_id = demarche.parentDemarche_id or model.parentDemarche_id
 		model.code = demarche.code or model.code
 		model.title = demarche.title or model.title
 		model.price = demarche.price or model.price
@@ -111,7 +110,6 @@ class DemarcheRepository(IDemarcheRepository):
 		if model is None: return demarche
 		
 		model.family_id = demarche.family_id or model.family_id
-		model.parentDemarche_id = demarche.parentDemarche_id or model.parentDemarche_id
 		model.code = demarche.code or model.code
 		model.title = demarche.title or model.title
 		model.price = demarche.price or model.price

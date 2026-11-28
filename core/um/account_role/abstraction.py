@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.account_role import AccountRole
+from ....models.um.account_role import AccountRole
 from .entity import AccountRoleEntity
 
 class IAccountRoleFactory(ABC):

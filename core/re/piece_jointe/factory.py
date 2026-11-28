@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.piece_jointe import PieceJointe
+from ....models.re.piece_jointe import PieceJointe
 from .abstraction import IPieceJointeFactory
 from .entity import PieceJointeEntity
 

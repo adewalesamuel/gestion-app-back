@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.compte_bancaire import CompteBancaireSchema
+from ....schemas.rc.compte_bancaire import CompteBancaireSchema
 from .abstraction import ICompteBancaireValidator
 from .entity import CompteBancaireEntity
 

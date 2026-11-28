@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.step import StepSchema
+from ....schemas.gu.step import StepSchema
 from .abstraction import IStepValidator
 from .entity import StepEntity
 

@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.authority import Authority
+from ....models.um.authority import Authority
 from .abstraction import IAuthorityFactory, IAuthorityRepository
 from .entity import AuthorityEntity
 

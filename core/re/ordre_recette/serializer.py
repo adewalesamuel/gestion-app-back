@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.ordre_recette import OrdreRecetteSchema
+from ....schemas.re.ordre_recette import OrdreRecetteSchema
 from .abstraction import IOrdreRecetteFactory, IOrdreRecetteSerializer
 from .entity import OrdreRecetteEntity
 

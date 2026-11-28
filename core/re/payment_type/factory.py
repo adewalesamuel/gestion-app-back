@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.payment_type import PaymentType
+from ....models.re.payment_type import PaymentType
 from .abstraction import IPaymentTypeFactory
 from .entity import PaymentTypeEntity
 

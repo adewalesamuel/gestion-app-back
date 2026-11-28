@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.investissement import Investissement
+from ....models.rc.investissement import Investissement
 from .abstraction import IInvestissementFactory, IInvestissementRepository
 from .entity import InvestissementEntity
 

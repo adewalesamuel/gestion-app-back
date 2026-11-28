@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.document import Document
+from ....models.rc.document import Document
 from .abstraction import IDocumentFactory
 from .entity import DocumentEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.coque import Coque
+from ....models.rc.coque import Coque
 from .abstraction import ICoqueFactory
 from .entity import CoqueEntity
 

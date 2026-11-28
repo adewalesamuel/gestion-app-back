@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.user import User
+from ....models.um.user import User
 from .abstraction import IUserFactory, IUserRepository
 from .entity import UserEntity
 
@@ -80,6 +80,19 @@ class UserRepository(IUserRepository):
 		user = self.factory.model_to_entity(model)
 		return user
 	
+	def get_by_email(self, email: str) -> UserEntity | None:
+		model = (
+			self.session.query(self.model)
+			.filter(
+				self.model.email == email,
+				self.model.deleted_at.is_(None),
+			).first()
+		)
+
+		if model is None: return None
+		user = self.factory.model_to_entity(model)
+		return user
+	
 	def save(self, user: UserEntity) -> UserEntity:
 		model = self.model()
 		
@@ -88,7 +101,7 @@ class UserRepository(IUserRepository):
 		model.email = user.email or model.email
 		model.passowrd = user.passowrd or model.passowrd
 		model.status = user.status or model.status
-		model.metadata = user.metadata or model.metadata
+		model.metadata_ = user.metadata_ or model.metadata_
 		
 		self.session.add(model)
 		self.session.commit()
@@ -114,7 +127,7 @@ class UserRepository(IUserRepository):
 		model.email = user.email or model.email
 		model.passowrd = user.passowrd or model.passowrd
 		model.status = user.status or model.status
-		model.metadata = user.metadata or model.metadata
+		model.metadata_ = user.metadata_ or model.metadata_
 		
 		self.session.commit()
 

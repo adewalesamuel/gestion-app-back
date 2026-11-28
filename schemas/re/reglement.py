@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.reglement import Reglement
+from ...models.re.reglement import Reglement
 
 class ReglementSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class ReglementSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	ordre_recette_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	ordre_recette_id = auto_field(required=True)
 	montant = auto_field(
 		validate=validate.Length(max=225),
 		required=True

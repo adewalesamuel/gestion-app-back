@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.config_assignation.factory import ConfigAssignationFactory
-from ..core.config_assignation.validator import ConfigAssignationValidator
-from ..core.config_assignation.repository import ConfigAssignationRepository
-from ..core.config_assignation.serializer import ConfigAssignationSerializer
-from ..core.config_assignation.service import ConfigAssignationService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.config_assignation.factory import ConfigAssignationFactory
+from ...core.gu.config_assignation.validator import ConfigAssignationValidator
+from ...core.gu.config_assignation.repository import ConfigAssignationRepository
+from ...core.gu.config_assignation.serializer import ConfigAssignationSerializer
+from ...core.gu.config_assignation.service import ConfigAssignationService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/config-assignations'
 route = Blueprint(
@@ -31,7 +31,7 @@ config_assignation_service = ConfigAssignationService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-config_assignation')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-config_assignation')
 def store(auth: AuthEntity | None):
 	validated = config_assignation_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-config_assignation')
 def show(auth: AuthEntity | None, id: int): 
 	config_assignation = config_assignation_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-config_assignation')
 def update(auth: AuthEntity | None, id: int):
 	validated = config_assignation_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-config_assignation')
 def delete(auth: AuthEntity | None, id: int): 
 	config_assignation = config_assignation_service.delete(id)

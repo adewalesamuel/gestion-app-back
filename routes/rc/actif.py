@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.actif.factory import ActifFactory
-from ..core.actif.validator import ActifValidator
-from ..core.actif.repository import ActifRepository
-from ..core.actif.serializer import ActifSerializer
-from ..core.actif.service import ActifService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.actif.factory import ActifFactory
+from ...core.rc.actif.validator import ActifValidator
+from ...core.rc.actif.repository import ActifRepository
+from ...core.rc.actif.serializer import ActifSerializer
+from ...core.rc.actif.service import ActifService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/actifs'
 route = Blueprint(
@@ -31,7 +31,7 @@ actif_service = ActifService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-actif')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-actif')
 def store(auth: AuthEntity | None):
 	validated = actif_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-actif')
 def show(auth: AuthEntity | None, id: int): 
 	actif = actif_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-actif')
 def update(auth: AuthEntity | None, id: int):
 	validated = actif_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-actif')
 def delete(auth: AuthEntity | None, id: int): 
 	actif = actif_service.delete(id)

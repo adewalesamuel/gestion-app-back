@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.task import TaskSchema
+from ....schemas.gu.task import TaskSchema
 from .abstraction import ITaskFactory, ITaskSerializer
 from .entity import TaskEntity
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.suivi_workflow import SuiviWorkflowSchema
+from ....schemas.re.suivi_workflow import SuiviWorkflowSchema
 from .abstraction import ISuiviWorkflowValidator
 from .entity import SuiviWorkflowEntity
 

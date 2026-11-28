@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.reclamation import Reclamation
+from ....models.re.reclamation import Reclamation
 from .abstraction import IReclamationFactory, IReclamationRepository
 from .entity import ReclamationEntity
 

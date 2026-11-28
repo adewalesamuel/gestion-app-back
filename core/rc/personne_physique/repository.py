@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.personne_physique import PersonnePhysique
+from ....models.rc.personne_physique import PersonnePhysique
 from .abstraction import IPersonnePhysiqueFactory, IPersonnePhysiqueRepository
 from .entity import PersonnePhysiqueEntity
 

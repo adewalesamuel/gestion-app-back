@@ -1,0 +1,26 @@
+from marshmallow import (
+	Schema, 
+	fields, 
+	validate, 
+	validates_schema, 
+	ValidationError, 
+	EXCLUDE
+)
+from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
+from ...models.in_.affectation_visite import AffectationVisite
+
+class AffectationVisiteSchema(SQLAlchemySchema):
+	class Meta:
+		model = AffectationVisite
+		load_instance = True
+		unknown = EXCLUDE
+
+	id = auto_field(dump_only=True)
+	visite_id = auto_field(required=True)
+	utilisateur_id = auto_field(required=True)
+	role = auto_field(
+		validate=validate.Length(max=225),
+		required=True
+	)
+	created_at = auto_field(dump_only=True)
+	updated_at = auto_field(dump_only=True)

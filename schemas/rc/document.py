@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.document import Document
+from ...models.rc.document import Document
 
 class DocumentSchema(SQLAlchemySchema):
 	class Meta:
@@ -20,9 +20,6 @@ class DocumentSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

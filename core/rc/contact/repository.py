@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.contact import Contact
+from ....models.rc.contact import Contact
 from .abstraction import IContactFactory, IContactRepository
 from .entity import ContactEntity
 

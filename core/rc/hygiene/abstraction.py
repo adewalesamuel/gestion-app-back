@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.hygiene import Hygiene
+from ....models.rc.hygiene import Hygiene
 from .entity import HygieneEntity
 
 class IHygieneFactory(ABC):

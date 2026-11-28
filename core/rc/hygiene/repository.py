@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.hygiene import Hygiene
+from ....models.rc.hygiene import Hygiene
 from .abstraction import IHygieneFactory, IHygieneRepository
 from .entity import HygieneEntity
 

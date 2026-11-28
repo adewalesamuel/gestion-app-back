@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.payment import Payment
+from ...models.re.payment import Payment
 
 class PaymentSchema(SQLAlchemySchema):
 	class Meta:
@@ -20,10 +20,7 @@ class PaymentSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	amount = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	amount = auto_field(required=True)
 	sourceType = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -32,14 +29,8 @@ class PaymentSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	comment = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	extraFields = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	comment = auto_field(required=True)
+	extraFields = auto_field(required=True)
 	status = auto_field(
 		validate=validate.Length(max=225),
 		required=True

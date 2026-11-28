@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.classification import Classification
+from ....models.rc.classification import Classification
 from .abstraction import IClassificationFactory
 from .entity import ClassificationEntity
 
@@ -12,7 +12,6 @@ class ClassificationFactory(IClassificationFactory):
 	def entity_to_model(self, classification: ClassificationEntity) -> Classification:
 		return Classification(
 			id=classification.id,
-			classification_id=classification.classification_id,
 			code=classification.code,
 			libelle=classification.libelle,
 			created_at=self.parse_str_to_date(classification.created_at),
@@ -23,7 +22,6 @@ class ClassificationFactory(IClassificationFactory):
 	def model_to_entity(self, model: Classification) -> ClassificationEntity:
 		return ClassificationEntity(
 			id=model.id,
-			classification_id=model.classification_id,
 			code=model.code,
 			libelle=model.libelle,
 			created_at=model.created_at.__str__(),

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.actif import Actif
+from ....models.rc.actif import Actif
 from .entity import ActifEntity
 
 class IActifFactory(ABC):

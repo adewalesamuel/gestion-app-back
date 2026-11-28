@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.bank import Bank
+from ...models.um.bank import Bank
 
 class BankSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class BankSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	company_info_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	company_info_id = auto_field(required=True)
 	name = auto_field(
 		validate=validate.Length(max=225),
 		required=True

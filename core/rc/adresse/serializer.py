@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.adresse import AdresseSchema
+from ....schemas.rc.adresse import AdresseSchema
 from .abstraction import IAdresseFactory, IAdresseSerializer
 from .entity import AdresseEntity
 

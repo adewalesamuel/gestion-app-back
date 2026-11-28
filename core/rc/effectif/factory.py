@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.effectif import Effectif
+from ....models.rc.effectif import Effectif
 from .abstraction import IEffectifFactory
 from .entity import EffectifEntity
 

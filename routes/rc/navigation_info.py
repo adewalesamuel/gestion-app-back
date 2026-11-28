@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.navigation_info.factory import NavigationInfoFactory
-from ..core.navigation_info.validator import NavigationInfoValidator
-from ..core.navigation_info.repository import NavigationInfoRepository
-from ..core.navigation_info.serializer import NavigationInfoSerializer
-from ..core.navigation_info.service import NavigationInfoService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.navigation_info.factory import NavigationInfoFactory
+from ...core.rc.navigation_info.validator import NavigationInfoValidator
+from ...core.rc.navigation_info.repository import NavigationInfoRepository
+from ...core.rc.navigation_info.serializer import NavigationInfoSerializer
+from ...core.rc.navigation_info.service import NavigationInfoService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/navigation-infos'
 route = Blueprint(
@@ -31,7 +31,7 @@ navigation_info_service = NavigationInfoService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-navigation_info')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-navigation_info')
 def store(auth: AuthEntity | None):
 	validated = navigation_info_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-navigation_info')
 def show(auth: AuthEntity | None, id: int): 
 	navigation_info = navigation_info_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-navigation_info')
 def update(auth: AuthEntity | None, id: int):
 	validated = navigation_info_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-navigation_info')
 def delete(auth: AuthEntity | None, id: int): 
 	navigation_info = navigation_info_service.delete(id)

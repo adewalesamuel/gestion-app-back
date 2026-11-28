@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.demande import Demande
+from ....models.gu.demande import Demande
 from .entity import DemandeEntity
 
 class IDemandeFactory(ABC):

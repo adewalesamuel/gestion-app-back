@@ -6,7 +6,8 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
+from ...core.re.enum import WorkflowFollowupStatus
 
 class SuiviWorkflow(Base):
 	__tablename__ = 'suivi_workflows'
@@ -17,7 +18,7 @@ class SuiviWorkflow(Base):
 	etape_actuelle: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	responsable_actuelle: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	date_etape: MappedColumn[date] = mapped_column(Date , nullable = False)
-	statut: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	statut: MappedColumn[str] = mapped_column(Enum(WorkflowFollowupStatus) , nullable = False)
 	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
 	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
 	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)

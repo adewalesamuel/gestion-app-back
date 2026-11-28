@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.authority import Authority
+from ....models.um.authority import Authority
 from .abstraction import IAuthorityFactory
 from .entity import AuthorityEntity
 

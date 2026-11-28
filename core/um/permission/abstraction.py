@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.permission import Permission
+from ....models.um.permission import Permission
 from .entity import PermissionEntity
 
 class IPermissionFactory(ABC):

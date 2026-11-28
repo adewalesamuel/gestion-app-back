@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.demandestep.factory import DemandeStepFactory
-from ..core.demandestep.validator import DemandeStepValidator
-from ..core.demandestep.repository import DemandeStepRepository
-from ..core.demandestep.serializer import DemandeStepSerializer
-from ..core.demandestep.service import DemandeStepService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.demandestep.factory import DemandeStepFactory
+from ...core.gu.demandestep.validator import DemandeStepValidator
+from ...core.gu.demandestep.repository import DemandeStepRepository
+from ...core.gu.demandestep.serializer import DemandeStepSerializer
+from ...core.gu.demandestep.service import DemandeStepService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/demandesteps'
 route = Blueprint(
@@ -31,7 +31,7 @@ demandestep_service = DemandeStepService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-demandestep')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-demandestep')
 def store(auth: AuthEntity | None):
 	validated = demandestep_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-demandestep')
 def show(auth: AuthEntity | None, id: int): 
 	demandestep = demandestep_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-demandestep')
 def update(auth: AuthEntity | None, id: int):
 	validated = demandestep_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-demandestep')
 def delete(auth: AuthEntity | None, id: int): 
 	demandestep = demandestep_service.delete(id)

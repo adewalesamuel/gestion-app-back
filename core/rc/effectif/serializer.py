@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.effectif import EffectifSchema
+from ....schemas.rc.effectif import EffectifSchema
 from .abstraction import IEffectifFactory, IEffectifSerializer
 from .entity import EffectifEntity
 

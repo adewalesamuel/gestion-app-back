@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.validatorstep import ValidatorStep
+from ....models.gu.validatorstep import ValidatorStep
 from .abstraction import IValidatorStepFactory, IValidatorStepRepository
 from .entity import ValidatorStepEntity
 

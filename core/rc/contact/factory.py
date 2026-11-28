@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.contact import Contact
+from ....models.rc.contact import Contact
 from .abstraction import IContactFactory
 from .entity import ContactEntity
 

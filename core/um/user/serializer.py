@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.user import UserSchema
+from ....schemas.um.user import UserSchema
 from .abstraction import IUserFactory, IUserSerializer
 from .entity import UserEntity
 

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.classification import Classification
+from ....models.rc.classification import Classification
 from .entity import ClassificationEntity
 
 class IClassificationFactory(ABC):

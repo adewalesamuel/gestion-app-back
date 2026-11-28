@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.propulsion.factory import PropulsionFactory
-from ..core.propulsion.validator import PropulsionValidator
-from ..core.propulsion.repository import PropulsionRepository
-from ..core.propulsion.serializer import PropulsionSerializer
-from ..core.propulsion.service import PropulsionService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.propulsion.factory import PropulsionFactory
+from ...core.rc.propulsion.validator import PropulsionValidator
+from ...core.rc.propulsion.repository import PropulsionRepository
+from ...core.rc.propulsion.serializer import PropulsionSerializer
+from ...core.rc.propulsion.service import PropulsionService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/propulsions'
 route = Blueprint(
@@ -31,7 +31,7 @@ propulsion_service = PropulsionService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-propulsion')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-propulsion')
 def store(auth: AuthEntity | None):
 	validated = propulsion_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-propulsion')
 def show(auth: AuthEntity | None, id: int): 
 	propulsion = propulsion_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-propulsion')
 def update(auth: AuthEntity | None, id: int):
 	validated = propulsion_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-propulsion')
 def delete(auth: AuthEntity | None, id: int): 
 	propulsion = propulsion_service.delete(id)

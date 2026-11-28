@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.authority import AuthoritySchema
+from ....schemas.um.authority import AuthoritySchema
 from .abstraction import IAuthorityValidator
 from .entity import AuthorityEntity
 

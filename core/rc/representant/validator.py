@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.representant import RepresentantSchema
+from ....schemas.rc.representant import RepresentantSchema
 from .abstraction import IRepresentantValidator
 from .entity import RepresentantEntity
 
@@ -20,7 +20,6 @@ class RepresentantValidator(IRepresentantValidator):
 		)
 		representant = RepresentantEntity(
 			id=None,
-			representant_id=data_to_dict.get('representant_id', None),
 			fonction=data_to_dict.get('fonction', None),
 			created_at=None,
 			updated_at=None,

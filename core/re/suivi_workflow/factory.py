@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.suivi_workflow import SuiviWorkflow
+from ....models.re.suivi_workflow import SuiviWorkflow
 from .abstraction import ISuiviWorkflowFactory
 from .entity import SuiviWorkflowEntity
 

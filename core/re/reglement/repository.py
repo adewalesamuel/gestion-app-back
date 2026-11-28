@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.reglement import Reglement
+from ....models.re.reglement import Reglement
 from .abstraction import IReglementFactory, IReglementRepository
 from .entity import ReglementEntity
 

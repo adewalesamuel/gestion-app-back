@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.category import Category
+from ....models.gu.category import Category
 from .entity import CategoryEntity
 
 class ICategoryFactory(ABC):

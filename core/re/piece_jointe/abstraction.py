@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.piece_jointe import PieceJointe
+from ....models.re.piece_jointe import PieceJointe
 from .entity import PieceJointeEntity
 
 class IPieceJointeFactory(ABC):

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.workflow import Workflow
+from ....models.gu.workflow import Workflow
 from .entity import WorkflowEntity
 
 class IWorkflowFactory(ABC):

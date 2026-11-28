@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.document_bord import DocumentBord
+from ....models.rc.document_bord import DocumentBord
 from .entity import DocumentBordEntity
 
 class IDocumentBordFactory(ABC):

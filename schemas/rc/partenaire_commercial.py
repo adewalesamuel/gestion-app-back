@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.partenaire_commercial import PartenaireCommercial
+from ...models.rc.partenaire_commercial import PartenaireCommercial
 
 class PartenaireCommercialSchema(SQLAlchemySchema):
 	class Meta:
@@ -32,9 +32,6 @@ class PartenaireCommercialSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	adresse = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	adresse = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

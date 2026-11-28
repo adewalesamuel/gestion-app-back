@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.profile import ProfileSchema
+from ....schemas.gu.profile import ProfileSchema
 from .abstraction import IProfileValidator
 from .entity import ProfileEntity
 
@@ -20,7 +20,6 @@ class ProfileValidator(IProfileValidator):
 		)
 		profile = ProfileEntity(
 			id=None,
-			profile_id=data_to_dict.get('profile_id', None),
 			role=data_to_dict.get('role', None),
 			description=data_to_dict.get('description', None),
 			created_at=None,

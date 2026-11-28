@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.classification.factory import ClassificationFactory
-from ..core.classification.validator import ClassificationValidator
-from ..core.classification.repository import ClassificationRepository
-from ..core.classification.serializer import ClassificationSerializer
-from ..core.classification.service import ClassificationService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.classification.factory import ClassificationFactory
+from ...core.rc.classification.validator import ClassificationValidator
+from ...core.rc.classification.repository import ClassificationRepository
+from ...core.rc.classification.serializer import ClassificationSerializer
+from ...core.rc.classification.service import ClassificationService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/classifications'
 route = Blueprint(
@@ -31,7 +31,7 @@ classification_service = ClassificationService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-classification')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-classification')
 def store(auth: AuthEntity | None):
 	validated = classification_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-classification')
 def show(auth: AuthEntity | None, id: int): 
 	classification = classification_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-classification')
 def update(auth: AuthEntity | None, id: int):
 	validated = classification_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-classification')
 def delete(auth: AuthEntity | None, id: int): 
 	classification = classification_service.delete(id)

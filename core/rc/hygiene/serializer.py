@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.hygiene import HygieneSchema
+from ....schemas.rc.hygiene import HygieneSchema
 from .abstraction import IHygieneFactory, IHygieneSerializer
 from .entity import HygieneEntity
 

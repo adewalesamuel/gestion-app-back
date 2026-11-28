@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.suivi_workflow import SuiviWorkflow
+from ....models.re.suivi_workflow import SuiviWorkflow
 from .entity import SuiviWorkflowEntity
 
 class ISuiviWorkflowFactory(ABC):

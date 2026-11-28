@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.payment_type_field import PaymentTypeField
+from ...models.re.payment_type_field import PaymentTypeField
 
 class PaymentTypeFieldSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class PaymentTypeFieldSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	payment_type_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	payment_type_id = auto_field(required=True)
 	fieldName = auto_field(
 		validate=validate.Length(max=225),
 		required=True

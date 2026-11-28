@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.navigation_info import NavigationInfo
+from ....models.rc.navigation_info import NavigationInfo
 from .abstraction import INavigationInfoFactory, INavigationInfoRepository
 from .entity import NavigationInfoEntity
 

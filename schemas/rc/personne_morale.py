@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.personne_morale import PersonneMorale
+from ...models.rc.personne_morale import PersonneMorale
 
 class PersonneMoraleSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	classification_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	classification_id = auto_field(required=True)
 	type = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -44,10 +41,7 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	portsActvites = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	portsActvites = auto_field(required=True)
 	capitalSocial = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -60,25 +54,10 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	actifs = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	compteBancaires = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	partenaires = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	investissementPrevisionnels = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	representants = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	actifs = auto_field(required=True)
+	compteBancaires = auto_field(required=True)
+	partenaires = auto_field(required=True)
+	investissementPrevisionnels = auto_field(required=True)
+	representants = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

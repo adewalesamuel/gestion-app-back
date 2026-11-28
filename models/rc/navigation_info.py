@@ -6,7 +6,7 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
 
 class NavigationInfo(Base):
 	__tablename__ = 'navigation_infos'
@@ -15,8 +15,8 @@ class NavigationInfo(Base):
 	zoneNavigation: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	distanceCote: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	nombrePassagersMax: MappedColumn[int] = mapped_column(Integer , nullable = False)
-	navigationNuit: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
-	navigationMauvaisTemps: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
+	navigationNuit: MappedColumn[bool] = mapped_column(Boolean , nullable = False, default = True)
+	navigationMauvaisTemps: MappedColumn[bool] = mapped_column(Boolean , nullable = False, default = True)
 	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
 	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
 	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)

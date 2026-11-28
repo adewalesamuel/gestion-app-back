@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.family import Family
+from ....models.gu.family import Family
 from .abstraction import IFamilyFactory, IFamilyRepository
 from .entity import FamilyEntity
 

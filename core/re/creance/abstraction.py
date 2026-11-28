@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.creance import Creance
+from ....models.re.creance import Creance
 from .entity import CreanceEntity
 
 class ICreanceFactory(ABC):

@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.coque.factory import CoqueFactory
-from ..core.coque.validator import CoqueValidator
-from ..core.coque.repository import CoqueRepository
-from ..core.coque.serializer import CoqueSerializer
-from ..core.coque.service import CoqueService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.coque.factory import CoqueFactory
+from ...core.rc.coque.validator import CoqueValidator
+from ...core.rc.coque.repository import CoqueRepository
+from ...core.rc.coque.serializer import CoqueSerializer
+from ...core.rc.coque.service import CoqueService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/coques'
 route = Blueprint(
@@ -31,7 +31,7 @@ coque_service = CoqueService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-coque')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-coque')
 def store(auth: AuthEntity | None):
 	validated = coque_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-coque')
 def show(auth: AuthEntity | None, id: int): 
 	coque = coque_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-coque')
 def update(auth: AuthEntity | None, id: int):
 	validated = coque_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-coque')
 def delete(auth: AuthEntity | None, id: int): 
 	coque = coque_service.delete(id)

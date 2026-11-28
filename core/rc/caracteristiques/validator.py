@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.caracteristiques import CaracteristiquesSchema
+from ....schemas.rc.caracteristiques import CaracteristiquesSchema
 from .abstraction import ICaracteristiquesValidator
 from .entity import CaracteristiquesEntity
 

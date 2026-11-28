@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.family import Family
+from ....models.gu.family import Family
 from .abstraction import IFamilyFactory
 from .entity import FamilyEntity
 

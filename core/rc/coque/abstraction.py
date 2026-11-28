@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.coque import Coque
+from ....models.rc.coque import Coque
 from .entity import CoqueEntity
 
 class ICoqueFactory(ABC):

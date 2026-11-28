@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.payment_type_field import PaymentTypeFieldSchema
+from ....schemas.re.payment_type_field import PaymentTypeFieldSchema
 from .abstraction import IPaymentTypeFieldFactory, IPaymentTypeFieldSerializer
 from .entity import PaymentTypeFieldEntity
 

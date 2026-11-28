@@ -1,15 +1,15 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.profile import Profile
+from ....models.um.profile import UM_Profile
 from .entity import ProfileEntity
 
 class IProfileFactory(ABC):
 	@abstractmethod
-	def entity_to_model(self, profile: ProfileEntity) -> Profile: ...
+	def entity_to_model(self, profile: ProfileEntity) -> UM_Profile: ...
 	
 	@abstractmethod
-	def model_to_entity(self, model: Profile) -> ProfileEntity: ...
+	def model_to_entity(self, model: UM_Profile) -> ProfileEntity: ...
 
 	
 class IProfileValidator(ABC):

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.personne_physique import PersonnePhysiqueSchema
+from ....schemas.rc.personne_physique import PersonnePhysiqueSchema
 from .abstraction import IPersonnePhysiqueValidator
 from .entity import PersonnePhysiqueEntity
 

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.company_info import CompanyInfo
+from ...models.um.company_info import CompanyInfo
 
 class CompanyInfoSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,16 +16,16 @@ class CompanyInfoSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	account_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	account_id = auto_field(required=True)
 	name = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
 	email = auto_field(
-		validate=validate.Length(max=225),
+		validate=[
+			validate.Email(),
+			validate.Length(max=225)
+		],
 		required=True
 	)
 	city = auto_field(
@@ -44,14 +44,8 @@ class CompanyInfoSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	floor = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	door = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	floor = auto_field(required=True)
+	door = auto_field(required=True)
 	district = auto_field(
 		validate=validate.Length(max=225),
 		required=True

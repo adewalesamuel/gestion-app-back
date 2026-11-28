@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.demandestep import DemandeStep
+from ....models.gu.demandestep import DemandeStep
 from .abstraction import IDemandeStepFactory
 from .entity import DemandeStepEntity
 

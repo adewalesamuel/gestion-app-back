@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.authority import Authority
+from ....models.um.authority import Authority
 from .entity import AuthorityEntity
 
 class IAuthorityFactory(ABC):

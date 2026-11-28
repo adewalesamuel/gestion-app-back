@@ -5,7 +5,6 @@ class ArticleEntity:
 	id: int | None
 	category_id: int | None
 	user_id: int | None
-	article_id: int | None
 	image: str | None
 	title: str | None
 	description: str | None

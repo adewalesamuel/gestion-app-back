@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.document import DocumentSchema
+from ....schemas.um.document import DocumentSchema
 from .abstraction import IDocumentFactory, IDocumentSerializer
 from .entity import DocumentEntity
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.user import UserSchema
+from ....schemas.um.user import UserSchema
 from .abstraction import IUserValidator
 from .entity import UserEntity
 

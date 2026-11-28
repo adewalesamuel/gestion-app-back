@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.notification import NotificationSchema
+from ....schemas.re.notification import NotificationSchema
 from .abstraction import INotificationValidator
 from .entity import NotificationEntity
 

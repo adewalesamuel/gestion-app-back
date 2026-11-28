@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.payment_type import PaymentTypeSchema
+from ....schemas.re.payment_type import PaymentTypeSchema
 from .abstraction import IPaymentTypeFactory, IPaymentTypeSerializer
 from .entity import PaymentTypeEntity
 

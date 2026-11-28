@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.personne.factory import PersonneFactory
-from ..core.personne.validator import PersonneValidator
-from ..core.personne.repository import PersonneRepository
-from ..core.personne.serializer import PersonneSerializer
-from ..core.personne.service import PersonneService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.personne.factory import PersonneFactory
+from ...core.rc.personne.validator import PersonneValidator
+from ...core.rc.personne.repository import PersonneRepository
+from ...core.rc.personne.serializer import PersonneSerializer
+from ...core.rc.personne.service import PersonneService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/personnes'
 route = Blueprint(
@@ -31,7 +31,7 @@ personne_service = PersonneService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-personne')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-personne')
 def store(auth: AuthEntity | None):
 	validated = personne_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-personne')
 def show(auth: AuthEntity | None, id: int): 
 	personne = personne_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-personne')
 def update(auth: AuthEntity | None, id: int):
 	validated = personne_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-personne')
 def delete(auth: AuthEntity | None, id: int): 
 	personne = personne_service.delete(id)

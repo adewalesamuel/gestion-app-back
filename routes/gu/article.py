@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.article.factory import ArticleFactory
-from ..core.article.validator import ArticleValidator
-from ..core.article.repository import ArticleRepository
-from ..core.article.serializer import ArticleSerializer
-from ..core.article.service import ArticleService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.article.factory import ArticleFactory
+from ...core.gu.article.validator import ArticleValidator
+from ...core.gu.article.repository import ArticleRepository
+from ...core.gu.article.serializer import ArticleSerializer
+from ...core.gu.article.service import ArticleService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/articles'
 route = Blueprint(
@@ -31,7 +31,7 @@ article_service = ArticleService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-article')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -89,7 +89,7 @@ def index_by_user(auth: AuthEntity):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-article')
 def store(auth: AuthEntity | None):
 	validated = article_validator.validate(
@@ -129,7 +129,7 @@ def store_by_user(auth: AuthEntity):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-article')
 def show(auth: AuthEntity | None, id: int): 
 	article = article_service.find_by_id(id)
@@ -161,7 +161,7 @@ def show_by_user(auth: AuthEntity, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-article')
 def update(auth: AuthEntity | None, id: int):
 	validated = article_validator.validate(
@@ -201,7 +201,7 @@ def update_by_user(auth: AuthEntity, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-article')
 def delete(auth: AuthEntity | None, id: int): 
 	article = article_service.delete(id)

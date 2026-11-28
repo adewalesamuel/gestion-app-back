@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.category.factory import CategoryFactory
-from ..core.category.validator import CategoryValidator
-from ..core.category.repository import CategoryRepository
-from ..core.category.serializer import CategorySerializer
-from ..core.category.service import CategoryService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.category.factory import CategoryFactory
+from ...core.gu.category.validator import CategoryValidator
+from ...core.gu.category.repository import CategoryRepository
+from ...core.gu.category.serializer import CategorySerializer
+from ...core.gu.category.service import CategoryService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/categorys'
 route = Blueprint(
@@ -31,7 +31,7 @@ category_service = CategoryService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-category')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-category')
 def store(auth: AuthEntity | None):
 	validated = category_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-category')
 def show(auth: AuthEntity | None, id: int): 
 	category = category_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-category')
 def update(auth: AuthEntity | None, id: int):
 	validated = category_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-category')
 def delete(auth: AuthEntity | None, id: int): 
 	category = category_service.delete(id)

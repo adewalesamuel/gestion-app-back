@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.account_role.factory import AccountRoleFactory
-from ..core.account_role.validator import AccountRoleValidator
-from ..core.account_role.repository import AccountRoleRepository
-from ..core.account_role.serializer import AccountRoleSerializer
-from ..core.account_role.service import AccountRoleService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.account_role.factory import AccountRoleFactory
+from ...core.um.account_role.validator import AccountRoleValidator
+from ...core.um.account_role.repository import AccountRoleRepository
+from ...core.um.account_role.serializer import AccountRoleSerializer
+from ...core.um.account_role.service import AccountRoleService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/account-roles'
 route = Blueprint(
@@ -31,7 +31,7 @@ account_role_service = AccountRoleService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-account_role')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -89,7 +89,7 @@ def index_by_user(auth: AuthEntity):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-account_role')
 def store(auth: AuthEntity | None):
 	validated = account_role_validator.validate(
@@ -129,7 +129,7 @@ def store_by_user(auth: AuthEntity):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-account_role')
 def show(auth: AuthEntity | None, id: int): 
 	account_role = account_role_service.find_by_id(id)
@@ -161,7 +161,7 @@ def show_by_user(auth: AuthEntity, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-account_role')
 def update(auth: AuthEntity | None, id: int):
 	validated = account_role_validator.validate(
@@ -201,7 +201,7 @@ def update_by_user(auth: AuthEntity, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-account_role')
 def delete(auth: AuthEntity | None, id: int): 
 	account_role = account_role_service.delete(id)

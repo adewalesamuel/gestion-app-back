@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.bank import BankSchema
+from ....schemas.um.bank import BankSchema
 from .abstraction import IBankValidator
 from .entity import BankEntity
 

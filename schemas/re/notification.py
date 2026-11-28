@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.notification import Notification
+from ...models.re.notification import Notification
 
 class NotificationSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class NotificationSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	ordre_recette_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	ordre_recette_id = auto_field(required=True)
 	type_notification = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -32,10 +29,7 @@ class NotificationSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	date_envoi = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	date_envoi = auto_field(required=True)
 	statut_envoi = auto_field(
 		validate=validate.Length(max=225),
 		required=True

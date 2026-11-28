@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.effectif.factory import EffectifFactory
-from ..core.effectif.validator import EffectifValidator
-from ..core.effectif.repository import EffectifRepository
-from ..core.effectif.serializer import EffectifSerializer
-from ..core.effectif.service import EffectifService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.effectif.factory import EffectifFactory
+from ...core.rc.effectif.validator import EffectifValidator
+from ...core.rc.effectif.repository import EffectifRepository
+from ...core.rc.effectif.serializer import EffectifSerializer
+from ...core.rc.effectif.service import EffectifService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/effectifs'
 route = Blueprint(
@@ -31,7 +31,7 @@ effectif_service = EffectifService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-effectif')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-effectif')
 def store(auth: AuthEntity | None):
 	validated = effectif_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-effectif')
 def show(auth: AuthEntity | None, id: int): 
 	effectif = effectif_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-effectif')
 def update(auth: AuthEntity | None, id: int):
 	validated = effectif_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-effectif')
 def delete(auth: AuthEntity | None, id: int): 
 	effectif = effectif_service.delete(id)

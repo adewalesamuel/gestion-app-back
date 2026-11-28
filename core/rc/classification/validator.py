@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.classification import ClassificationSchema
+from ....schemas.rc.classification import ClassificationSchema
 from .abstraction import IClassificationValidator
 from .entity import ClassificationEntity
 
@@ -20,7 +20,6 @@ class ClassificationValidator(IClassificationValidator):
 		)
 		classification = ClassificationEntity(
 			id=None,
-			classification_id=data_to_dict.get('classification_id', None),
 			code=data_to_dict.get('code', None),
 			libelle=data_to_dict.get('libelle', None),
 			created_at=None,

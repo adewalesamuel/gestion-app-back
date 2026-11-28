@@ -5,29 +5,29 @@ from sqlalchemy import (
 	DateTime, Date, Time, DateTime, Boolean, JSON, 
 	Enum, ForeignKey, func, text, inspect
 )
-from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from sqlalchemy.orm import Mapped, relationship, mapped_column
+from ...db import Base
 
-class Profile(Base):
-	__tablename__ = 'profiles'
+class UM_Profile(Base):
+	__tablename__ = 'um_profiles'
 
-	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
-	user_id: MappedColumn[int] = mapped_column(BigInteger, ForeignKey('users.id', ondelete='CASCADE'), nullable = False)
+	id: Mapped[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
+	user_id: Mapped[int] = mapped_column(BigInteger, ForeignKey('users.id', ondelete='CASCADE'), nullable = False)
 	user = relationship('User', back_populates = 'profiles')
-	lastname: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	firstname: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	birthdate: MappedColumn[date] = mapped_column(Date , nullable = False)
-	email: MappedColumn[str] = mapped_column(String(225) , unique = True, nullable = False)
-	nationality: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	activity: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	country: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	city: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	town: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	street: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	district: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	building: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	floor: MappedColumn[int] = mapped_column(Integer , nullable = False)
-	door: MappedColumn[int] = mapped_column(Integer , nullable = False)
-	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
-	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
-	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)
+	lastname: Mapped[str] = mapped_column(String(225) , nullable = False)
+	firstname: Mapped[str] = mapped_column(String(225) , nullable = False)
+	birthdate: Mapped[date] = mapped_column(Date , nullable = False)
+	email: Mapped[str] = mapped_column(String(225) , unique = True, nullable = False)
+	nationality: Mapped[str] = mapped_column(String(225) , nullable = False)
+	activity: Mapped[str] = mapped_column(String(225) , nullable = False)
+	country: Mapped[str] = mapped_column(String(225) , nullable = False)
+	city: Mapped[str] = mapped_column(String(225) , nullable = False)
+	town: Mapped[str] = mapped_column(String(225) , nullable = False)
+	street: Mapped[str] = mapped_column(String(225) , nullable = False)
+	district: Mapped[str] = mapped_column(String(225) , nullable = False)
+	building: Mapped[str] = mapped_column(String(225) , nullable = False)
+	floor: Mapped[int] = mapped_column(Integer , nullable = False)
+	door: Mapped[int] = mapped_column(Integer , nullable = False)
+	created_at: Mapped[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
+	updated_at: Mapped[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
+	deleted_at: Mapped[datetime] = mapped_column(DateTime, nullable = True, default = None)

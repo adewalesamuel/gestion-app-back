@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.propulsion import PropulsionSchema
+from ....schemas.rc.propulsion import PropulsionSchema
 from .abstraction import IPropulsionValidator
 from .entity import PropulsionEntity
 

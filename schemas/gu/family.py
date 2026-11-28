@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.family import Family
+from ...models.gu.family import Family
 
 class FamilySchema(SQLAlchemySchema):
 	class Meta:
@@ -16,18 +16,12 @@ class FamilySchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	family_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	family_id = auto_field(required=True)
 	title = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	price = auto_field(
 		validate=validate.Length(max=225),
 		required=True

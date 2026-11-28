@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.profile import ProfileSchema
+from ....schemas.um.profile import ProfileSchema
 from .abstraction import IProfileValidator
 from .entity import ProfileEntity
 

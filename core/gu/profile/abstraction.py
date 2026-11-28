@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.profile import Profile
+from ....models.gu.profile import Profile
 from .entity import ProfileEntity
 
 class IProfileFactory(ABC):

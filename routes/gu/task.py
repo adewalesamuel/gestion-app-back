@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.task.factory import TaskFactory
-from ..core.task.validator import TaskValidator
-from ..core.task.repository import TaskRepository
-from ..core.task.serializer import TaskSerializer
-from ..core.task.service import TaskService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.task.factory import TaskFactory
+from ...core.gu.task.validator import TaskValidator
+from ...core.gu.task.repository import TaskRepository
+from ...core.gu.task.serializer import TaskSerializer
+from ...core.gu.task.service import TaskService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/tasks'
 route = Blueprint(
@@ -31,7 +31,7 @@ task_service = TaskService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-task')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-task')
 def store(auth: AuthEntity | None):
 	validated = task_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-task')
 def show(auth: AuthEntity | None, id: int): 
 	task = task_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-task')
 def update(auth: AuthEntity | None, id: int):
 	validated = task_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-task')
 def delete(auth: AuthEntity | None, id: int): 
 	task = task_service.delete(id)

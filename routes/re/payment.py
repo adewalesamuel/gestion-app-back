@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.payment.factory import PaymentFactory
-from ..core.payment.validator import PaymentValidator
-from ..core.payment.repository import PaymentRepository
-from ..core.payment.serializer import PaymentSerializer
-from ..core.payment.service import PaymentService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.payment.factory import PaymentFactory
+from ...core.re.payment.validator import PaymentValidator
+from ...core.re.payment.repository import PaymentRepository
+from ...core.re.payment.serializer import PaymentSerializer
+from ...core.re.payment.service import PaymentService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/payments'
 route = Blueprint(
@@ -31,7 +31,7 @@ payment_service = PaymentService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-payment')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-payment')
 def store(auth: AuthEntity | None):
 	validated = payment_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-payment')
 def show(auth: AuthEntity | None, id: int): 
 	payment = payment_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-payment')
 def update(auth: AuthEntity | None, id: int):
 	validated = payment_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-payment')
 def delete(auth: AuthEntity | None, id: int): 
 	payment = payment_service.delete(id)

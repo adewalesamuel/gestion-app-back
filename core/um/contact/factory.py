@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.contact import Contact
+from ....models.um.contact import UM_Contact
 from .abstraction import IContactFactory
 from .entity import ContactEntity
 
@@ -9,7 +9,7 @@ class ContactFactory(IContactFactory):
 	def __int__(self):
 		pass
 
-	def entity_to_model(self, contact: ContactEntity) -> Contact:
+	def entity_to_model(self, contact: ContactEntity) -> UM_Contact:
 		return Contact(
 			id=contact.id,
 			profile_id=contact.profile_id,
@@ -21,7 +21,7 @@ class ContactFactory(IContactFactory):
 			deleted_at=self.parse_str_to_date(contact.deleted_at),
 		)
 
-	def model_to_entity(self, model: Contact) -> ContactEntity:
+	def model_to_entity(self, model: UM_Contact) -> ContactEntity:
 		return ContactEntity(
 			id=model.id,
 			profile_id=model.profile_id,

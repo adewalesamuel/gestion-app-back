@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.payment_type_field.factory import PaymentTypeFieldFactory
-from ..core.payment_type_field.validator import PaymentTypeFieldValidator
-from ..core.payment_type_field.repository import PaymentTypeFieldRepository
-from ..core.payment_type_field.serializer import PaymentTypeFieldSerializer
-from ..core.payment_type_field.service import PaymentTypeFieldService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.payment_type_field.factory import PaymentTypeFieldFactory
+from ...core.re.payment_type_field.validator import PaymentTypeFieldValidator
+from ...core.re.payment_type_field.repository import PaymentTypeFieldRepository
+from ...core.re.payment_type_field.serializer import PaymentTypeFieldSerializer
+from ...core.re.payment_type_field.service import PaymentTypeFieldService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/payment-type-fields'
 route = Blueprint(
@@ -31,7 +31,7 @@ payment_type_field_service = PaymentTypeFieldService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-payment_type_field')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-payment_type_field')
 def store(auth: AuthEntity | None):
 	validated = payment_type_field_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-payment_type_field')
 def show(auth: AuthEntity | None, id: int): 
 	payment_type_field = payment_type_field_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-payment_type_field')
 def update(auth: AuthEntity | None, id: int):
 	validated = payment_type_field_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-payment_type_field')
 def delete(auth: AuthEntity | None, id: int): 
 	payment_type_field = payment_type_field_service.delete(id)

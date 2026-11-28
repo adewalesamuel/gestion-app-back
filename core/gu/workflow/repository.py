@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.workflow import Workflow
+from ....models.gu.workflow import Workflow
 from .abstraction import IWorkflowFactory, IWorkflowRepository
 from .entity import WorkflowEntity
 

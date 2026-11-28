@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.demandestep import DemandeStepSchema
+from ....schemas.gu.demandestep import DemandeStepSchema
 from .abstraction import IDemandeStepValidator
 from .entity import DemandeStepEntity
 

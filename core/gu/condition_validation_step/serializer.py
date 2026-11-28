@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.condition_validation_step import ConditionValidationStepSchema
+from ....schemas.gu.condition_validation_step import ConditionValidationStepSchema
 from .abstraction import IConditionValidationStepFactory, IConditionValidationStepSerializer
 from .entity import ConditionValidationStepEntity
 

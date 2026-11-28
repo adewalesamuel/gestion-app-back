@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.compte_bancaire import CompteBancaire
+from ....models.rc.compte_bancaire import CompteBancaire
 from .abstraction import ICompteBancaireFactory
 from .entity import CompteBancaireEntity
 

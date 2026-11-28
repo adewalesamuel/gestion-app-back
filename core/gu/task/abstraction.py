@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.task import Task
+from ....models.gu.task import Task
 from .entity import TaskEntity
 
 class ITaskFactory(ABC):

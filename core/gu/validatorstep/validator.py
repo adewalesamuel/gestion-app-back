@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.validatorstep import ValidatorStepSchema
+from ....schemas.gu.validatorstep import ValidatorStepSchema
 from .abstraction import IValidatorStepValidator
 from .entity import ValidatorStepEntity
 

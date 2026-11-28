@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.representant import RepresentantSchema
+from ....schemas.rc.representant import RepresentantSchema
 from .abstraction import IRepresentantFactory, IRepresentantSerializer
 from .entity import RepresentantEntity
 

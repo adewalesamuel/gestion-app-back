@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.payment import Payment
+from ....models.re.payment import Payment
 from .entity import PaymentEntity
 
 class IPaymentFactory(ABC):

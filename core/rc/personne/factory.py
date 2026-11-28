@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.personne import Personne
+from ....models.rc.personne import Personne
 from .abstraction import IPersonneFactory
 from .entity import PersonneEntity
 

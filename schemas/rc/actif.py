@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.actif import Actif
+from ...models.rc.actif import Actif
 
 class ActifSchema(SQLAlchemySchema):
 	class Meta:
@@ -20,10 +20,7 @@ class ActifSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	valeur = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -44,10 +41,7 @@ class ActifSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	nombre = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	nombre = auto_field(required=True)
 	situationGeographique = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -56,9 +50,6 @@ class ActifSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	piecesJustificatives = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	piecesJustificatives = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

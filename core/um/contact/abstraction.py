@@ -1,15 +1,15 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.contact import Contact
+from ....models.um.contact import UM_Contact
 from .entity import ContactEntity
 
 class IContactFactory(ABC):
 	@abstractmethod
-	def entity_to_model(self, contact: ContactEntity) -> Contact: ...
+	def entity_to_model(self, contact: ContactEntity) -> UM_Contact: ...
 	
 	@abstractmethod
-	def model_to_entity(self, model: Contact) -> ContactEntity: ...
+	def model_to_entity(self, model: UM_Contact) -> ContactEntity: ...
 
 	
 class IContactValidator(ABC):

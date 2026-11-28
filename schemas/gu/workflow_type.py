@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.workflow_type import WorkflowType
+from ...models.gu.workflow_type import WorkflowType
 
 class WorkflowTypeSchema(SQLAlchemySchema):
 	class Meta:

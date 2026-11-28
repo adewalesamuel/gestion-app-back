@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.config_assignation import ConfigAssignation
+from ....models.gu.config_assignation import ConfigAssignation
 from .abstraction import IConfigAssignationFactory, IConfigAssignationRepository
 from .entity import ConfigAssignationEntity
 

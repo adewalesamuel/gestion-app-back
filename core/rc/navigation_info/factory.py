@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.navigation_info import NavigationInfo
+from ....models.rc.navigation_info import NavigationInfo
 from .abstraction import INavigationInfoFactory
 from .entity import NavigationInfoEntity
 

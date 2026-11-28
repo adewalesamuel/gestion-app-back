@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.workflow_type.factory import WorkflowTypeFactory
-from ..core.workflow_type.validator import WorkflowTypeValidator
-from ..core.workflow_type.repository import WorkflowTypeRepository
-from ..core.workflow_type.serializer import WorkflowTypeSerializer
-from ..core.workflow_type.service import WorkflowTypeService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.workflow_type.factory import WorkflowTypeFactory
+from ...core.gu.workflow_type.validator import WorkflowTypeValidator
+from ...core.gu.workflow_type.repository import WorkflowTypeRepository
+from ...core.gu.workflow_type.serializer import WorkflowTypeSerializer
+from ...core.gu.workflow_type.service import WorkflowTypeService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/workflow-types'
 route = Blueprint(
@@ -31,7 +31,7 @@ workflow_type_service = WorkflowTypeService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-workflow_type')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-workflow_type')
 def store(auth: AuthEntity | None):
 	validated = workflow_type_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-workflow_type')
 def show(auth: AuthEntity | None, id: int): 
 	workflow_type = workflow_type_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-workflow_type')
 def update(auth: AuthEntity | None, id: int):
 	validated = workflow_type_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-workflow_type')
 def delete(auth: AuthEntity | None, id: int): 
 	workflow_type = workflow_type_service.delete(id)

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.personne import Personne
+from ...models.rc.personne import Personne
 
 class PersonneSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class PersonneSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	classification_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	classification_id = auto_field(required=True)
 	type = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -48,13 +45,7 @@ class PersonneSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	contacts = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	adresse = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	contacts = auto_field(required=True)
+	adresse = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

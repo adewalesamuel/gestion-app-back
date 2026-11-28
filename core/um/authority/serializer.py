@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.authority import AuthoritySchema
+from ....schemas.um.authority import AuthoritySchema
 from .abstraction import IAuthorityFactory, IAuthoritySerializer
 from .entity import AuthorityEntity
 

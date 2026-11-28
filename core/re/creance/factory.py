@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.creance import Creance
+from ....models.re.creance import Creance
 from .abstraction import ICreanceFactory
 from .entity import CreanceEntity
 

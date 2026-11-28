@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.demarche import Demarche
+from ....models.gu.demarche import Demarche
 from .entity import DemarcheEntity
 
 class IDemarcheFactory(ABC):

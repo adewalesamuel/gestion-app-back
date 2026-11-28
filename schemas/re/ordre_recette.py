@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.ordre_recette import OrdreRecette
+from ...models.re.ordre_recette import OrdreRecette
 
 class OrdreRecetteSchema(SQLAlchemySchema):
 	class Meta:

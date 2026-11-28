@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.condition_validation_step import ConditionValidationStep
+from ....models.gu.condition_validation_step import ConditionValidationStep
 from .abstraction import IConditionValidationStepFactory
 from .entity import ConditionValidationStepEntity
 
@@ -13,7 +13,6 @@ class ConditionValidationStepFactory(IConditionValidationStepFactory):
 		return ConditionValidationStep(
 			id=condition_validation_step.id,
 			step_id=condition_validation_step.step_id,
-			condition_validation_step_id=condition_validation_step.condition_validation_step_id,
 			name=condition_validation_step.name,
 			conditionvalidation=condition_validation_step.conditionvalidation,
 			created_at=self.parse_str_to_date(condition_validation_step.created_at),
@@ -25,7 +24,6 @@ class ConditionValidationStepFactory(IConditionValidationStepFactory):
 		return ConditionValidationStepEntity(
 			id=model.id,
 			step_id=model.step_id,
-			condition_validation_step_id=model.condition_validation_step_id,
 			name=model.name,
 			conditionvalidation=model.conditionvalidation,
 			created_at=model.created_at.__str__(),

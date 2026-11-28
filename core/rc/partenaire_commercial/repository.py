@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.partenaire_commercial import PartenaireCommercial
+from ....models.rc.partenaire_commercial import PartenaireCommercial
 from .abstraction import IPartenaireCommercialFactory, IPartenaireCommercialRepository
 from .entity import PartenaireCommercialEntity
 

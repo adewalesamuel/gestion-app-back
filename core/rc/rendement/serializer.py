@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.rendement import RendementSchema
+from ....schemas.rc.rendement import RendementSchema
 from .abstraction import IRendementFactory, IRendementSerializer
 from .entity import RendementEntity
 

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.step import Step
+from ....models.gu.step import Step
 from .entity import StepEntity
 
 class IStepFactory(ABC):

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.equipement_protection import EquipementProtection
+from ...models.rc.equipement_protection import EquipementProtection
 
 class EquipementProtectionSchema(SQLAlchemySchema):
 	class Meta:

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.user import User
+from ...models.um.user import User
 
 class UserSchema(SQLAlchemySchema):
 	class Meta:
@@ -25,20 +25,21 @@ class UserSchema(SQLAlchemySchema):
 		required=True
 	)
 	email = auto_field(
-		validate=validate.Length(max=225),
+		validate=[
+			validate.Email(),
+			validate.Length(max=225)
+		],
 		required=True
 	)
 	passowrd = auto_field(
-		validate=validate.Length(max=225),
-		required=True
+		validate=validate.Length(min=6, max=225),
+		required=True,
+		load_only=True
 	)
 	status = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	metadata = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	metadata_ = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

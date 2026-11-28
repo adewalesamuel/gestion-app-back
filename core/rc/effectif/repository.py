@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.effectif import Effectif
+from ....models.rc.effectif import Effectif
 from .abstraction import IEffectifFactory, IEffectifRepository
 from .entity import EffectifEntity
 

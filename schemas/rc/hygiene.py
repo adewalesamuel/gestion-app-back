@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.hygiene import Hygiene
+from ...models.rc.hygiene import Hygiene
 
 class HygieneSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,18 +16,9 @@ class HygieneSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	nombreToilettes = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	systemeEauPotable = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	capaciteReservoirEau = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	nombreToilettes = auto_field(required=True)
+	systemeEauPotable = auto_field(required=True)
+	capaciteReservoirEau = auto_field(required=True)
 	systemeEauxUsees = auto_field(
 		validate=validate.Length(max=225),
 		required=True

@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.propulsion import PropulsionSchema
+from ....schemas.rc.propulsion import PropulsionSchema
 from .abstraction import IPropulsionFactory, IPropulsionSerializer
 from .entity import PropulsionEntity
 

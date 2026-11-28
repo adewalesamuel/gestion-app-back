@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.authority.factory import AuthorityFactory
-from ..core.authority.validator import AuthorityValidator
-from ..core.authority.repository import AuthorityRepository
-from ..core.authority.serializer import AuthoritySerializer
-from ..core.authority.service import AuthorityService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.authority.factory import AuthorityFactory
+from ...core.um.authority.validator import AuthorityValidator
+from ...core.um.authority.repository import AuthorityRepository
+from ...core.um.authority.serializer import AuthoritySerializer
+from ...core.um.authority.service import AuthorityService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/authoritys'
 route = Blueprint(
@@ -31,7 +31,7 @@ authority_service = AuthorityService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-authority')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -89,7 +89,7 @@ def index_by_user(auth: AuthEntity):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-authority')
 def store(auth: AuthEntity | None):
 	validated = authority_validator.validate(
@@ -129,7 +129,7 @@ def store_by_user(auth: AuthEntity):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-authority')
 def show(auth: AuthEntity | None, id: int): 
 	authority = authority_service.find_by_id(id)
@@ -161,7 +161,7 @@ def show_by_user(auth: AuthEntity, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-authority')
 def update(auth: AuthEntity | None, id: int):
 	validated = authority_validator.validate(
@@ -201,7 +201,7 @@ def update_by_user(auth: AuthEntity, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-authority')
 def delete(auth: AuthEntity | None, id: int): 
 	authority = authority_service.delete(id)

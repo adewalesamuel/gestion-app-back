@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.company_info import CompanyInfoSchema
+from ....schemas.um.company_info import CompanyInfoSchema
 from .abstraction import ICompanyInfoFactory, ICompanyInfoSerializer
 from .entity import CompanyInfoEntity
 

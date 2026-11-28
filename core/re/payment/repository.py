@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.payment import Payment
+from ....models.re.payment import Payment
 from .abstraction import IPaymentFactory, IPaymentRepository
 from .entity import PaymentEntity
 

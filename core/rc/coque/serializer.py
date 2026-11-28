@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.coque import CoqueSchema
+from ....schemas.rc.coque import CoqueSchema
 from .abstraction import ICoqueFactory, ICoqueSerializer
 from .entity import CoqueEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.profile import Profile
+from ....models.gu.profile import Profile
 from .abstraction import IProfileFactory
 from .entity import ProfileEntity
 
@@ -12,7 +12,6 @@ class ProfileFactory(IProfileFactory):
 	def entity_to_model(self, profile: ProfileEntity) -> Profile:
 		return Profile(
 			id=profile.id,
-			profile_id=profile.profile_id,
 			role=profile.role,
 			description=profile.description,
 			created_at=self.parse_str_to_date(profile.created_at),
@@ -23,7 +22,6 @@ class ProfileFactory(IProfileFactory):
 	def model_to_entity(self, model: Profile) -> ProfileEntity:
 		return ProfileEntity(
 			id=model.id,
-			profile_id=model.profile_id,
 			role=model.role,
 			description=model.description,
 			created_at=model.created_at.__str__(),

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.step import Step
+from ....models.gu.step import Step
 from .abstraction import IStepFactory
 from .entity import StepEntity
 

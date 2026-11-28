@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.investissement import Investissement
+from ....models.rc.investissement import Investissement
 from .abstraction import IInvestissementFactory
 from .entity import InvestissementEntity
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.effectif import EffectifSchema
+from ....schemas.rc.effectif import EffectifSchema
 from .abstraction import IEffectifValidator
 from .entity import EffectifEntity
 

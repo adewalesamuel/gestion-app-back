@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.representant.factory import RepresentantFactory
-from ..core.representant.validator import RepresentantValidator
-from ..core.representant.repository import RepresentantRepository
-from ..core.representant.serializer import RepresentantSerializer
-from ..core.representant.service import RepresentantService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.representant.factory import RepresentantFactory
+from ...core.rc.representant.validator import RepresentantValidator
+from ...core.rc.representant.repository import RepresentantRepository
+from ...core.rc.representant.serializer import RepresentantSerializer
+from ...core.rc.representant.service import RepresentantService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/representants'
 route = Blueprint(
@@ -31,7 +31,7 @@ representant_service = RepresentantService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-representant')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-representant')
 def store(auth: AuthEntity | None):
 	validated = representant_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-representant')
 def show(auth: AuthEntity | None, id: int): 
 	representant = representant_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-representant')
 def update(auth: AuthEntity | None, id: int):
 	validated = representant_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-representant')
 def delete(auth: AuthEntity | None, id: int): 
 	representant = representant_service.delete(id)

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.family import Family
+from ....models.gu.family import Family
 from .entity import FamilyEntity
 
 class IFamilyFactory(ABC):

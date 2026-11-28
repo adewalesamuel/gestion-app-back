@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.config_assignation import ConfigAssignationSchema
+from ....schemas.gu.config_assignation import ConfigAssignationSchema
 from .abstraction import IConfigAssignationFactory, IConfigAssignationSerializer
 from .entity import ConfigAssignationEntity
 

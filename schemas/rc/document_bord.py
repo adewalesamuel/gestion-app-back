@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.document_bord import DocumentBord
+from ...models.rc.document_bord import DocumentBord
 
 class DocumentBordSchema(SQLAlchemySchema):
 	class Meta:

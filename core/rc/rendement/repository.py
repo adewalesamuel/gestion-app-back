@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.rendement import Rendement
+from ....models.rc.rendement import Rendement
 from .abstraction import IRendementFactory, IRendementRepository
 from .entity import RendementEntity
 

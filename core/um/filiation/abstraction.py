@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.filiation import Filiation
+from ....models.um.filiation import Filiation
 from .entity import FiliationEntity
 
 class IFiliationFactory(ABC):

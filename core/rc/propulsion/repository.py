@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.propulsion import Propulsion
+from ....models.rc.propulsion import Propulsion
 from .abstraction import IPropulsionFactory, IPropulsionRepository
 from .entity import PropulsionEntity
 

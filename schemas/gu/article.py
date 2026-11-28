@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.article import Article
+from ...models.gu.article import Article
 
 class ArticleSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,18 +16,8 @@ class ArticleSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	category_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	user_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	article_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	category_id = auto_field(required=True)
+	user_id = auto_field(required=True)
 	image = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -36,10 +26,7 @@ class ArticleSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	slug = auto_field(
 		validate=validate.Length(max=225),
 		required=True

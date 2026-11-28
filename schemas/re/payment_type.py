@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.payment_type import PaymentType
+from ...models.re.payment_type import PaymentType
 
 class PaymentTypeSchema(SQLAlchemySchema):
 	class Meta:
@@ -24,10 +24,7 @@ class PaymentTypeSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	logoUrl = auto_field(
 		validate=validate.Length(max=225),
 		required=True

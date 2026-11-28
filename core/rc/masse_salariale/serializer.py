@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.masse_salariale import MasseSalarialeSchema
+from ....schemas.rc.masse_salariale import MasseSalarialeSchema
 from .abstraction import IMasseSalarialeFactory, IMasseSalarialeSerializer
 from .entity import MasseSalarialeEntity
 

@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.personne_morale.factory import PersonneMoraleFactory
-from ..core.personne_morale.validator import PersonneMoraleValidator
-from ..core.personne_morale.repository import PersonneMoraleRepository
-from ..core.personne_morale.serializer import PersonneMoraleSerializer
-from ..core.personne_morale.service import PersonneMoraleService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.personne_morale.factory import PersonneMoraleFactory
+from ...core.rc.personne_morale.validator import PersonneMoraleValidator
+from ...core.rc.personne_morale.repository import PersonneMoraleRepository
+from ...core.rc.personne_morale.serializer import PersonneMoraleSerializer
+from ...core.rc.personne_morale.service import PersonneMoraleService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/personne-morales'
 route = Blueprint(
@@ -31,7 +31,7 @@ personne_morale_service = PersonneMoraleService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-personne_morale')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-personne_morale')
 def store(auth: AuthEntity | None):
 	validated = personne_morale_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-personne_morale')
 def show(auth: AuthEntity | None, id: int): 
 	personne_morale = personne_morale_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-personne_morale')
 def update(auth: AuthEntity | None, id: int):
 	validated = personne_morale_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-personne_morale')
 def delete(auth: AuthEntity | None, id: int): 
 	personne_morale = personne_morale_service.delete(id)

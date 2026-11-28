@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.equipement_protection import EquipementProtectionSchema
+from ....schemas.rc.equipement_protection import EquipementProtectionSchema
 from .abstraction import IEquipementProtectionValidator
 from .entity import EquipementProtectionEntity
 

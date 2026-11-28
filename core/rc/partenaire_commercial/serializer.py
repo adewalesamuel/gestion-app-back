@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.partenaire_commercial import PartenaireCommercialSchema
+from ....schemas.rc.partenaire_commercial import PartenaireCommercialSchema
 from .abstraction import IPartenaireCommercialFactory, IPartenaireCommercialSerializer
 from .entity import PartenaireCommercialEntity
 

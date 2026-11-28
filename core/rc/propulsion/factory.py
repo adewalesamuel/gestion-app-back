@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.propulsion import Propulsion
+from ....models.rc.propulsion import Propulsion
 from .abstraction import IPropulsionFactory
 from .entity import PropulsionEntity
 

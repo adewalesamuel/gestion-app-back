@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.payment_type import PaymentTypeSchema
+from ....schemas.re.payment_type import PaymentTypeSchema
 from .abstraction import IPaymentTypeValidator
 from .entity import PaymentTypeEntity
 

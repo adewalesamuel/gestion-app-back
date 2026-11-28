@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.reclamation import Reclamation
+from ....models.re.reclamation import Reclamation
 from .entity import ReclamationEntity
 
 class IReclamationFactory(ABC):

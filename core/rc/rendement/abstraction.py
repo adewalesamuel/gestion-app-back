@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.rendement import Rendement
+from ....models.rc.rendement import Rendement
 from .entity import RendementEntity
 
 class IRendementFactory(ABC):

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.document import DocumentSchema
+from ....schemas.rc.document import DocumentSchema
 from .abstraction import IDocumentValidator
 from .entity import DocumentEntity
 

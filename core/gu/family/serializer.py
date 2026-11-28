@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.family import FamilySchema
+from ....schemas.gu.family import FamilySchema
 from .abstraction import IFamilyFactory, IFamilySerializer
 from .entity import FamilyEntity
 

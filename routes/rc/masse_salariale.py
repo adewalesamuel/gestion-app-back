@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.masse_salariale.factory import MasseSalarialeFactory
-from ..core.masse_salariale.validator import MasseSalarialeValidator
-from ..core.masse_salariale.repository import MasseSalarialeRepository
-from ..core.masse_salariale.serializer import MasseSalarialeSerializer
-from ..core.masse_salariale.service import MasseSalarialeService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.masse_salariale.factory import MasseSalarialeFactory
+from ...core.rc.masse_salariale.validator import MasseSalarialeValidator
+from ...core.rc.masse_salariale.repository import MasseSalarialeRepository
+from ...core.rc.masse_salariale.serializer import MasseSalarialeSerializer
+from ...core.rc.masse_salariale.service import MasseSalarialeService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/masse-salariales'
 route = Blueprint(
@@ -31,7 +31,7 @@ masse_salariale_service = MasseSalarialeService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-masse_salariale')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-masse_salariale')
 def store(auth: AuthEntity | None):
 	validated = masse_salariale_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-masse_salariale')
 def show(auth: AuthEntity | None, id: int): 
 	masse_salariale = masse_salariale_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-masse_salariale')
 def update(auth: AuthEntity | None, id: int):
 	validated = masse_salariale_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-masse_salariale')
 def delete(auth: AuthEntity | None, id: int): 
 	masse_salariale = masse_salariale_service.delete(id)

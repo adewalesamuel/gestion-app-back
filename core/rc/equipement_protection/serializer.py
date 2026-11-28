@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.equipement_protection import EquipementProtectionSchema
+from ....schemas.rc.equipement_protection import EquipementProtectionSchema
 from .abstraction import IEquipementProtectionFactory, IEquipementProtectionSerializer
 from .entity import EquipementProtectionEntity
 

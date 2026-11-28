@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.permission import Permission
+from ....models.um.permission import Permission
 from .abstraction import IPermissionFactory
 from .entity import PermissionEntity
 

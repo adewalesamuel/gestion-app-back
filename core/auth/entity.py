@@ -4,14 +4,13 @@ from dataclasses import dataclass
 class AuthEntity:
     id: int | None
     email: str | None
-    password: str | None
+    passowrd: str | None
 
 @dataclass
 class RegisterEntity:
-    first_name: str | None
-    last_name: str | None
+    username: str | None
     email: str | None
-    password: str | None
+    passowrd: str | None
 
 @dataclass
 class LoginEntity:

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.partenaire_commercial import PartenaireCommercial
+from ....models.rc.partenaire_commercial import PartenaireCommercial
 from .entity import PartenaireCommercialEntity
 
 class IPartenaireCommercialFactory(ABC):

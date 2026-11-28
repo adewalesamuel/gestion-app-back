@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.demandestep import DemandeStep
+from ...models.gu.demandestep import DemandeStep
 
 class DemandeStepSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class DemandeStepSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	demande_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	demande_id = auto_field(required=True)
 	title = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -40,10 +37,7 @@ class DemandeStepSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	endDate = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	endDate = auto_field(required=True)
 	conditionValidation = auto_field(
 		validate=validate.Length(max=225),
 		required=True

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.compte_bancaire import CompteBancaire
+from ....models.rc.compte_bancaire import CompteBancaire
 from .entity import CompteBancaireEntity
 
 class ICompteBancaireFactory(ABC):

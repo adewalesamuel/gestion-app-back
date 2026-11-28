@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.personne_morale import PersonneMoraleSchema
+from ....schemas.rc.personne_morale import PersonneMoraleSchema
 from .abstraction import IPersonneMoraleValidator
 from .entity import PersonneMoraleEntity
 

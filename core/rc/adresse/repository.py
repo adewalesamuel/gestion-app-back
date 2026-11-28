@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.adresse import Adresse
+from ....models.rc.adresse import Adresse
 from .abstraction import IAdresseFactory, IAdresseRepository
 from .entity import AdresseEntity
 

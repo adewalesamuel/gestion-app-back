@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.suivi_workflow.factory import SuiviWorkflowFactory
-from ..core.suivi_workflow.validator import SuiviWorkflowValidator
-from ..core.suivi_workflow.repository import SuiviWorkflowRepository
-from ..core.suivi_workflow.serializer import SuiviWorkflowSerializer
-from ..core.suivi_workflow.service import SuiviWorkflowService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.suivi_workflow.factory import SuiviWorkflowFactory
+from ...core.re.suivi_workflow.validator import SuiviWorkflowValidator
+from ...core.re.suivi_workflow.repository import SuiviWorkflowRepository
+from ...core.re.suivi_workflow.serializer import SuiviWorkflowSerializer
+from ...core.re.suivi_workflow.service import SuiviWorkflowService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/suivi-workflows'
 route = Blueprint(
@@ -31,7 +31,7 @@ suivi_workflow_service = SuiviWorkflowService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-suivi_workflow')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-suivi_workflow')
 def store(auth: AuthEntity | None):
 	validated = suivi_workflow_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-suivi_workflow')
 def show(auth: AuthEntity | None, id: int): 
 	suivi_workflow = suivi_workflow_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-suivi_workflow')
 def update(auth: AuthEntity | None, id: int):
 	validated = suivi_workflow_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-suivi_workflow')
 def delete(auth: AuthEntity | None, id: int): 
 	suivi_workflow = suivi_workflow_service.delete(id)

@@ -5,24 +5,25 @@ from sqlalchemy import (
 	DateTime, Date, Time, DateTime, Boolean, JSON, 
 	Enum, ForeignKey, func, text, inspect
 )
-from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from sqlalchemy.orm import Mapped, relationship, mapped_column
+from ...db import Base
+from ...core.gu.enum import ConditionValidationStatus
 
 class DemandeStep(Base):
 	__tablename__ = 'demandesteps'
 
-	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
-	demande_id: MappedColumn[int] = mapped_column(BigInteger, ForeignKey('demandes.id', ondelete='CASCADE'), nullable = False)
+	id: Mapped[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
+	demande_id: Mapped[int] = mapped_column(BigInteger, ForeignKey('demandes.id', ondelete='CASCADE'), nullable = False)
 	demande = relationship('Demande', back_populates = 'demandesteps')
-	title: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	position: MappedColumn[int] = mapped_column(Integer , nullable = False)
-	comment: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	active: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
-	status: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	endDate: MappedColumn[date] = mapped_column(Date , nullable = False)
-	conditionValidation: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
-	isOrderRecette: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
-	isOrderRecettePayment: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
-	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
-	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
-	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)
+	title: Mapped[str] = mapped_column(String(225) , nullable = False)
+	position: Mapped[int] = mapped_column(Integer , nullable = False)
+	comment: Mapped[str] = mapped_column(Text , nullable = True)
+	active: Mapped[bool] = mapped_column(Boolean , nullable = False, default = True)
+	status: Mapped[str] = mapped_column(String(225) , nullable = False)
+	endDate: Mapped[date] = mapped_column(Date , nullable = False)
+	conditionValidation: Mapped[str] = mapped_column(Enum(ConditionValidationStatus) , nullable = False)
+	isOrderRecette: Mapped[bool] = mapped_column(Boolean , nullable = False, default = True)
+	isOrderRecettePayment: Mapped[bool] = mapped_column(Boolean , nullable = False, default = True)
+	created_at: Mapped[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
+	updated_at: Mapped[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
+	deleted_at: Mapped[datetime] = mapped_column(DateTime, nullable = True, default = None)

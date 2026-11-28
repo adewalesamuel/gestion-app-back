@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.filiation import Filiation
+from ....models.um.filiation import Filiation
 from .abstraction import IFiliationFactory
 from .entity import FiliationEntity
 

@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.profile import Profile
+from ....models.um.profile import UM_Profile
 from .abstraction import IProfileFactory, IProfileRepository
 from .entity import ProfileEntity
 
@@ -13,7 +13,7 @@ class ProfileRepository(IProfileRepository):
 		session: scoped_session[Session],
 		factory: IProfileFactory
 	):
-		self.model = Profile
+		self.model = UM_Profile
 		self.session = session
 		self.factory = factory
 

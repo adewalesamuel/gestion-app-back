@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.rendement import Rendement
+from ....models.rc.rendement import Rendement
 from .abstraction import IRendementFactory
 from .entity import RendementEntity
 

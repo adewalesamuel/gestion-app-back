@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.reglement import ReglementSchema
+from ....schemas.re.reglement import ReglementSchema
 from .abstraction import IReglementValidator
 from .entity import ReglementEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.account_role import AccountRole
+from ....models.um.account_role import AccountRole
 from .abstraction import IAccountRoleFactory
 from .entity import AccountRoleEntity
 

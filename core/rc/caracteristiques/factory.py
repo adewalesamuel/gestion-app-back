@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.caracteristiques import Caracteristiques
+from ....models.rc.caracteristiques import Caracteristiques
 from .abstraction import ICaracteristiquesFactory
 from .entity import CaracteristiquesEntity
 

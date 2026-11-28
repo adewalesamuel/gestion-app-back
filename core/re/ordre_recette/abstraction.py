@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.ordre_recette import OrdreRecette
+from ....models.re.ordre_recette import OrdreRecette
 from .entity import OrdreRecetteEntity
 
 class IOrdreRecetteFactory(ABC):

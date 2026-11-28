@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.category import Category
+from ....models.gu.category import Category
 from .abstraction import ICategoryFactory
 from .entity import CategoryEntity
 

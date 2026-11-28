@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.profile import Profile
+from ....models.gu.profile import Profile
 from .abstraction import IProfileFactory, IProfileRepository
 from .entity import ProfileEntity
 
@@ -83,7 +83,6 @@ class ProfileRepository(IProfileRepository):
 	def save(self, profile: ProfileEntity) -> ProfileEntity:
 		model = self.model()
 		
-		model.profile_id = profile.profile_id or model.profile_id
 		model.role = profile.role or model.role
 		model.description = profile.description or model.description
 		
@@ -106,7 +105,6 @@ class ProfileRepository(IProfileRepository):
 
 		if model is None: return profile
 		
-		model.profile_id = profile.profile_id or model.profile_id
 		model.role = profile.role or model.role
 		model.description = profile.description or model.description
 		

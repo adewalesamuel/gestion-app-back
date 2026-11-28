@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.config_assignation import ConfigAssignation
+from ....models.gu.config_assignation import ConfigAssignation
 from .entity import ConfigAssignationEntity
 
 class IConfigAssignationFactory(ABC):

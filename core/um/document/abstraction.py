@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.document import Document
+from ....models.um.document import Document
 from .entity import DocumentEntity
 
 class IDocumentFactory(ABC):

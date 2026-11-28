@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.user import User
+from ....models.um.user import User
 from .entity import UserEntity
 
 class IUserFactory(ABC):
@@ -40,6 +40,9 @@ class IUserRepository(ABC):
 	 
 	@abstractmethod
 	def get_by_id(self, id: int) -> UserEntity | None: ...
+	
+	@abstractmethod
+	def get_by_email(self, email: str) -> UserEntity | None: ...
 	
 	@abstractmethod
 	def save(self, user: UserEntity) -> UserEntity: ...

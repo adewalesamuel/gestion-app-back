@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.permission import PermissionSchema
+from ....schemas.um.permission import PermissionSchema
 from .abstraction import IPermissionValidator
 from .entity import PermissionEntity
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.ordre_recette import OrdreRecetteSchema
+from ....schemas.re.ordre_recette import OrdreRecetteSchema
 from .abstraction import IOrdreRecetteValidator
 from .entity import OrdreRecetteEntity
 

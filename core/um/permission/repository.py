@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.permission import Permission
+from ....models.um.permission import Permission
 from .abstraction import IPermissionFactory, IPermissionRepository
 from .entity import PermissionEntity
 

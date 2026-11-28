@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.article import Article
+from ....models.gu.article import Article
 from .abstraction import IArticleFactory
 from .entity import ArticleEntity
 
@@ -14,7 +14,6 @@ class ArticleFactory(IArticleFactory):
 			id=article.id,
 			category_id=article.category_id,
 			user_id=article.user_id,
-			article_id=article.article_id,
 			image=article.image,
 			title=article.title,
 			description=article.description,
@@ -33,7 +32,6 @@ class ArticleFactory(IArticleFactory):
 			id=model.id,
 			category_id=model.category_id,
 			user_id=model.user_id,
-			article_id=model.article_id,
 			image=model.image,
 			title=model.title,
 			description=model.description,

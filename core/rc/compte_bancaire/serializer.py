@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.compte_bancaire import CompteBancaireSchema
+from ....schemas.rc.compte_bancaire import CompteBancaireSchema
 from .abstraction import ICompteBancaireFactory, ICompteBancaireSerializer
 from .entity import CompteBancaireEntity
 

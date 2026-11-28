@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.investissement import InvestissementSchema
+from ....schemas.rc.investissement import InvestissementSchema
 from .abstraction import IInvestissementFactory, IInvestissementSerializer
 from .entity import InvestissementEntity
 

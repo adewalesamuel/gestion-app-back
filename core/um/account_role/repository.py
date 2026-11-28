@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.account_role import AccountRole
+from ....models.um.account_role import AccountRole
 from .abstraction import IAccountRoleFactory, IAccountRoleRepository
 from .entity import AccountRoleEntity
 

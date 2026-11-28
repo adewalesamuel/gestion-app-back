@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.rendement import RendementSchema
+from ....schemas.rc.rendement import RendementSchema
 from .abstraction import IRendementValidator
 from .entity import RendementEntity
 

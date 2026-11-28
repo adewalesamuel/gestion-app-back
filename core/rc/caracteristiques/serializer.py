@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.caracteristiques import CaracteristiquesSchema
+from ....schemas.rc.caracteristiques import CaracteristiquesSchema
 from .abstraction import ICaracteristiquesFactory, ICaracteristiquesSerializer
 from .entity import CaracteristiquesEntity
 

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.contact import Contact
+from ....models.rc.contact import Contact
 from .entity import ContactEntity
 
 class IContactFactory(ABC):

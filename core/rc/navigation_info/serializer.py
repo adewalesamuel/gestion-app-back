@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.navigation_info import NavigationInfoSchema
+from ....schemas.rc.navigation_info import NavigationInfoSchema
 from .abstraction import INavigationInfoFactory, INavigationInfoSerializer
 from .entity import NavigationInfoEntity
 

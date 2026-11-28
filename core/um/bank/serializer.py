@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.bank import BankSchema
+from ....schemas.um.bank import BankSchema
 from .abstraction import IBankFactory, IBankSerializer
 from .entity import BankEntity
 

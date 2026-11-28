@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.profile import ProfileSchema
+from ....schemas.um.profile import ProfileSchema
 from .abstraction import IProfileFactory, IProfileSerializer
 from .entity import ProfileEntity
 

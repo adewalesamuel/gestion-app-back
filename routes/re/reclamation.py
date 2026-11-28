@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.reclamation.factory import ReclamationFactory
-from ..core.reclamation.validator import ReclamationValidator
-from ..core.reclamation.repository import ReclamationRepository
-from ..core.reclamation.serializer import ReclamationSerializer
-from ..core.reclamation.service import ReclamationService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.reclamation.factory import ReclamationFactory
+from ...core.re.reclamation.validator import ReclamationValidator
+from ...core.re.reclamation.repository import ReclamationRepository
+from ...core.re.reclamation.serializer import ReclamationSerializer
+from ...core.re.reclamation.service import ReclamationService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/reclamations'
 route = Blueprint(
@@ -31,7 +31,7 @@ reclamation_service = ReclamationService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-reclamation')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-reclamation')
 def store(auth: AuthEntity | None):
 	validated = reclamation_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-reclamation')
 def show(auth: AuthEntity | None, id: int): 
 	reclamation = reclamation_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-reclamation')
 def update(auth: AuthEntity | None, id: int):
 	validated = reclamation_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-reclamation')
 def delete(auth: AuthEntity | None, id: int): 
 	reclamation = reclamation_service.delete(id)

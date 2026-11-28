@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.company_info import CompanyInfo
+from ....models.um.company_info import CompanyInfo
 from .abstraction import ICompanyInfoFactory
 from .entity import CompanyInfoEntity
 

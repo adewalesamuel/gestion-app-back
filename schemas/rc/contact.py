@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.contact import Contact
+from ...models.rc.contact import Contact
 
 class ContactSchema(SQLAlchemySchema):
 	class Meta:

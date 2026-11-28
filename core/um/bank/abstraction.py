@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.bank import Bank
+from ....models.um.bank import Bank
 from .entity import BankEntity
 
 class IBankFactory(ABC):

@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.permission import PermissionSchema
+from ....schemas.um.permission import PermissionSchema
 from .abstraction import IPermissionFactory, IPermissionSerializer
 from .entity import PermissionEntity
 

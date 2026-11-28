@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.condition_validation_step import ConditionValidationStep
+from ....models.gu.condition_validation_step import ConditionValidationStep
 from .abstraction import IConditionValidationStepFactory, IConditionValidationStepRepository
 from .entity import ConditionValidationStepEntity
 
@@ -84,7 +84,6 @@ class ConditionValidationStepRepository(IConditionValidationStepRepository):
 		model = self.model()
 		
 		model.step_id = condition_validation_step.step_id or model.step_id
-		model.condition_validation_step_id = condition_validation_step.condition_validation_step_id or model.condition_validation_step_id
 		model.name = condition_validation_step.name or model.name
 		model.conditionvalidation = condition_validation_step.conditionvalidation or model.conditionvalidation
 		
@@ -108,7 +107,6 @@ class ConditionValidationStepRepository(IConditionValidationStepRepository):
 		if model is None: return condition_validation_step
 		
 		model.step_id = condition_validation_step.step_id or model.step_id
-		model.condition_validation_step_id = condition_validation_step.condition_validation_step_id or model.condition_validation_step_id
 		model.name = condition_validation_step.name or model.name
 		model.conditionvalidation = condition_validation_step.conditionvalidation or model.conditionvalidation
 		

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.category import CategorySchema
+from ....schemas.gu.category import CategorySchema
 from .abstraction import ICategoryValidator
 from .entity import CategoryEntity
 

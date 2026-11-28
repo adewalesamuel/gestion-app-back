@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.reglement import Reglement
+from ....models.re.reglement import Reglement
 from .abstraction import IReglementFactory
 from .entity import ReglementEntity
 

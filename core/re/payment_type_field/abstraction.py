@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.payment_type_field import PaymentTypeField
+from ....models.re.payment_type_field import PaymentTypeField
 from .entity import PaymentTypeFieldEntity
 
 class IPaymentTypeFieldFactory(ABC):

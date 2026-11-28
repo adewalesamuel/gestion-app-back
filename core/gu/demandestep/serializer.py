@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.demandestep import DemandeStepSchema
+from ....schemas.gu.demandestep import DemandeStepSchema
 from .abstraction import IDemandeStepFactory, IDemandeStepSerializer
 from .entity import DemandeStepEntity
 

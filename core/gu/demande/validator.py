@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.demande import DemandeSchema
+from ....schemas.gu.demande import DemandeSchema
 from .abstraction import IDemandeValidator
 from .entity import DemandeEntity
 
@@ -21,7 +21,6 @@ class DemandeValidator(IDemandeValidator):
 		demande = DemandeEntity(
 			id=None,
 			demarche_id=data_to_dict.get('demarche_id', None),
-			demande_id=data_to_dict.get('demande_id', None),
 			step_id=data_to_dict.get('step_id', None),
 			user_id=data_to_dict.get('user_id', None),
 			code=data_to_dict.get('code', None),

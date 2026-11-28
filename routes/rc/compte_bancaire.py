@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.compte_bancaire.factory import CompteBancaireFactory
-from ..core.compte_bancaire.validator import CompteBancaireValidator
-from ..core.compte_bancaire.repository import CompteBancaireRepository
-from ..core.compte_bancaire.serializer import CompteBancaireSerializer
-from ..core.compte_bancaire.service import CompteBancaireService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.compte_bancaire.factory import CompteBancaireFactory
+from ...core.rc.compte_bancaire.validator import CompteBancaireValidator
+from ...core.rc.compte_bancaire.repository import CompteBancaireRepository
+from ...core.rc.compte_bancaire.serializer import CompteBancaireSerializer
+from ...core.rc.compte_bancaire.service import CompteBancaireService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/compte-bancaires'
 route = Blueprint(
@@ -31,7 +31,7 @@ compte_bancaire_service = CompteBancaireService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-compte_bancaire')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-compte_bancaire')
 def store(auth: AuthEntity | None):
 	validated = compte_bancaire_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-compte_bancaire')
 def show(auth: AuthEntity | None, id: int): 
 	compte_bancaire = compte_bancaire_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-compte_bancaire')
 def update(auth: AuthEntity | None, id: int):
 	validated = compte_bancaire_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-compte_bancaire')
 def delete(auth: AuthEntity | None, id: int): 
 	compte_bancaire = compte_bancaire_service.delete(id)

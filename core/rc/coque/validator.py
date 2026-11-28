@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.coque import CoqueSchema
+from ....schemas.rc.coque import CoqueSchema
 from .abstraction import ICoqueValidator
 from .entity import CoqueEntity
 

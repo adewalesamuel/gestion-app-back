@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.demande import Demande
+from ....models.gu.demande import Demande
 from .abstraction import IDemandeFactory, IDemandeRepository
 from .entity import DemandeEntity
 
@@ -156,7 +156,6 @@ class DemandeRepository(IDemandeRepository):
 		model = self.model()
 		
 		model.demarche_id = demande.demarche_id or model.demarche_id
-		model.demande_id = demande.demande_id or model.demande_id
 		model.step_id = demande.step_id or model.step_id
 		model.user_id = demande.user_id or model.user_id
 		model.code = demande.code or model.code
@@ -188,7 +187,6 @@ class DemandeRepository(IDemandeRepository):
 		if model is None: return demande
 		
 		model.demarche_id = demande.demarche_id or model.demarche_id
-		model.demande_id = demande.demande_id or model.demande_id
 		model.step_id = demande.step_id or model.step_id
 		model.user_id = demande.user_id or model.user_id
 		model.code = demande.code or model.code

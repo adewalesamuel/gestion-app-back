@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.demandestep import DemandeStep
+from ....models.gu.demandestep import DemandeStep
 from .entity import DemandeStepEntity
 
 class IDemandeStepFactory(ABC):

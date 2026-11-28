@@ -46,10 +46,9 @@ class RegisterValidator(IRegisterValidator):
         data_to_dict = dict(data)
         self.schema().load(data=data)
         register = RegisterEntity(
-            first_name=data_to_dict.get('first_name', None),
-            last_name=data_to_dict.get('last_name', None),
+            username=data_to_dict.get('username', None),
             email=data_to_dict.get('email', None),
-            password=data_to_dict.get('password', None),
+            passowrd=data_to_dict.get('passowrd', None),
         )
 
         return register

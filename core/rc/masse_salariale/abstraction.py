@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.masse_salariale import MasseSalariale
+from ....models.rc.masse_salariale import MasseSalariale
 from .entity import MasseSalarialeEntity
 
 class IMasseSalarialeFactory(ABC):

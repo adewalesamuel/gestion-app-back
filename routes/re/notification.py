@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.notification.factory import NotificationFactory
-from ..core.notification.validator import NotificationValidator
-from ..core.notification.repository import NotificationRepository
-from ..core.notification.serializer import NotificationSerializer
-from ..core.notification.service import NotificationService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.notification.factory import NotificationFactory
+from ...core.re.notification.validator import NotificationValidator
+from ...core.re.notification.repository import NotificationRepository
+from ...core.re.notification.serializer import NotificationSerializer
+from ...core.re.notification.service import NotificationService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/notifications'
 route = Blueprint(
@@ -31,7 +31,7 @@ notification_service = NotificationService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-notification')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-notification')
 def store(auth: AuthEntity | None):
 	validated = notification_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-notification')
 def show(auth: AuthEntity | None, id: int): 
 	notification = notification_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-notification')
 def update(auth: AuthEntity | None, id: int):
 	validated = notification_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-notification')
 def delete(auth: AuthEntity | None, id: int): 
 	notification = notification_service.delete(id)

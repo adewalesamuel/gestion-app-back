@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.ordre_recette import OrdreRecette
+from ....models.re.ordre_recette import OrdreRecette
 from .abstraction import IOrdreRecetteFactory, IOrdreRecetteRepository
 from .entity import OrdreRecetteEntity
 

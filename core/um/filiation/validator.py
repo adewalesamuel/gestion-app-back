@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.filiation import FiliationSchema
+from ....schemas.um.filiation import FiliationSchema
 from .abstraction import IFiliationValidator
 from .entity import FiliationEntity
 

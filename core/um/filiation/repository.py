@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.filiation import Filiation
+from ....models.um.filiation import Filiation
 from .abstraction import IFiliationFactory, IFiliationRepository
 from .entity import FiliationEntity
 

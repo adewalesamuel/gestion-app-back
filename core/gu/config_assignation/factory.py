@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.config_assignation import ConfigAssignation
+from ....models.gu.config_assignation import ConfigAssignation
 from .abstraction import IConfigAssignationFactory
 from .entity import ConfigAssignationEntity
 

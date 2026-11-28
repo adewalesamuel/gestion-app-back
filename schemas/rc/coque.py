@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.coque import Coque
+from ...models.rc.coque import Coque
 
 class CoqueSchema(SQLAlchemySchema):
 	class Meta:
@@ -24,18 +24,12 @@ class CoqueSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	nomnreCoques = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	nomnreCoques = auto_field(required=True)
 	typeCoque = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateProchaineInspection = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateProchaineInspection = auto_field(required=True)
 	nature = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -48,10 +42,7 @@ class CoqueSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	assechement = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	assechement = auto_field(required=True)
 	ouvertureEtanche = auto_field(
 		validate=validate.Length(max=225),
 		required=True

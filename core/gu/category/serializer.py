@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.category import CategorySchema
+from ....schemas.gu.category import CategorySchema
 from .abstraction import ICategoryFactory, ICategorySerializer
 from .entity import CategoryEntity
 

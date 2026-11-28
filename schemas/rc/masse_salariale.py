@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.masse_salariale import MasseSalariale
+from ...models.rc.masse_salariale import MasseSalariale
 
 class MasseSalarialeSchema(SQLAlchemySchema):
 	class Meta:

@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.notification import NotificationSchema
+from ....schemas.re.notification import NotificationSchema
 from .abstraction import INotificationFactory, INotificationSerializer
 from .entity import NotificationEntity
 

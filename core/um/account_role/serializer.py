@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.account_role import AccountRoleSchema
+from ....schemas.um.account_role import AccountRoleSchema
 from .abstraction import IAccountRoleFactory, IAccountRoleSerializer
 from .entity import AccountRoleEntity
 

@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.demarche import DemarcheSchema
+from ....schemas.gu.demarche import DemarcheSchema
 from .abstraction import IDemarcheFactory, IDemarcheSerializer
 from .entity import DemarcheEntity
 

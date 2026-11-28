@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.reglement.factory import ReglementFactory
-from ..core.reglement.validator import ReglementValidator
-from ..core.reglement.repository import ReglementRepository
-from ..core.reglement.serializer import ReglementSerializer
-from ..core.reglement.service import ReglementService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.re.reglement.factory import ReglementFactory
+from ...core.re.reglement.validator import ReglementValidator
+from ...core.re.reglement.repository import ReglementRepository
+from ...core.re.reglement.serializer import ReglementSerializer
+from ...core.re.reglement.service import ReglementService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/reglements'
 route = Blueprint(
@@ -31,7 +31,7 @@ reglement_service = ReglementService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-reglement')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-reglement')
 def store(auth: AuthEntity | None):
 	validated = reglement_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-reglement')
 def show(auth: AuthEntity | None, id: int): 
 	reglement = reglement_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-reglement')
 def update(auth: AuthEntity | None, id: int):
 	validated = reglement_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-reglement')
 def delete(auth: AuthEntity | None, id: int): 
 	reglement = reglement_service.delete(id)

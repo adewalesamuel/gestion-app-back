@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.bank import Bank
+from ....models.um.bank import Bank
 from .abstraction import IBankFactory
 from .entity import BankEntity
 

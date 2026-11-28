@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.demandestep import DemandeStep
+from ....models.gu.demandestep import DemandeStep
 from .abstraction import IDemandeStepFactory, IDemandeStepRepository
 from .entity import DemandeStepEntity
 

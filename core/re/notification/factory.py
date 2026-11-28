@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.notification import Notification
+from ....models.re.notification import Notification
 from .abstraction import INotificationFactory
 from .entity import NotificationEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.document_bord import DocumentBord
+from ....models.rc.document_bord import DocumentBord
 from .abstraction import IDocumentBordFactory
 from .entity import DocumentBordEntity
 

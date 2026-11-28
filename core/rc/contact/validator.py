@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.contact import ContactSchema
+from ....schemas.rc.contact import ContactSchema
 from .abstraction import IContactValidator
 from .entity import ContactEntity
 

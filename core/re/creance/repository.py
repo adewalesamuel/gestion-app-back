@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.creance import Creance
+from ....models.re.creance import Creance
 from .abstraction import ICreanceFactory, ICreanceRepository
 from .entity import CreanceEntity
 

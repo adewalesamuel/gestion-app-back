@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.investissement import Investissement
+from ...models.rc.investissement import Investissement
 
 class InvestissementSchema(SQLAlchemySchema):
 	class Meta:
@@ -28,10 +28,7 @@ class InvestissementSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	description = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	description = auto_field(required=False)
 	annee = auto_field(
 		validate=validate.Length(max=225),
 		required=True

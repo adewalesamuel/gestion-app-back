@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.company_info.factory import CompanyInfoFactory
-from ..core.company_info.validator import CompanyInfoValidator
-from ..core.company_info.repository import CompanyInfoRepository
-from ..core.company_info.serializer import CompanyInfoSerializer
-from ..core.company_info.service import CompanyInfoService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.company_info.factory import CompanyInfoFactory
+from ...core.um.company_info.validator import CompanyInfoValidator
+from ...core.um.company_info.repository import CompanyInfoRepository
+from ...core.um.company_info.serializer import CompanyInfoSerializer
+from ...core.um.company_info.service import CompanyInfoService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/company-infos'
 route = Blueprint(
@@ -31,7 +31,7 @@ company_info_service = CompanyInfoService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-company_info')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-company_info')
 def store(auth: AuthEntity | None):
 	validated = company_info_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-company_info')
 def show(auth: AuthEntity | None, id: int): 
 	company_info = company_info_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-company_info')
 def update(auth: AuthEntity | None, id: int):
 	validated = company_info_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-company_info')
 def delete(auth: AuthEntity | None, id: int): 
 	company_info = company_info_service.delete(id)

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.reclamation import Reclamation
+from ....models.re.reclamation import Reclamation
 from .abstraction import IReclamationFactory
 from .entity import ReclamationEntity
 

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.caracteristiques import Caracteristiques
+from ....models.rc.caracteristiques import Caracteristiques
 from .entity import CaracteristiquesEntity
 
 class ICaracteristiquesFactory(ABC):

@@ -6,7 +6,7 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
 
 class Investissement(Base):
 	__tablename__ = 'investissements'
@@ -15,7 +15,7 @@ class Investissement(Base):
 	typeInvestissement: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
 	montantPrevu: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	datePrevisionnelle: MappedColumn[date] = mapped_column(Date , nullable = False)
-	description: MappedColumn[str] = mapped_column(String(225) , nullable = False)
+	description: MappedColumn[str] = mapped_column(Text , nullable = True)
 	annee: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	montantPrevisionnel: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())

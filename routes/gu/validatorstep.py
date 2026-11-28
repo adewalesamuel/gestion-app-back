@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.validatorstep.factory import ValidatorStepFactory
-from ..core.validatorstep.validator import ValidatorStepValidator
-from ..core.validatorstep.repository import ValidatorStepRepository
-from ..core.validatorstep.serializer import ValidatorStepSerializer
-from ..core.validatorstep.service import ValidatorStepService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.validatorstep.factory import ValidatorStepFactory
+from ...core.gu.validatorstep.validator import ValidatorStepValidator
+from ...core.gu.validatorstep.repository import ValidatorStepRepository
+from ...core.gu.validatorstep.serializer import ValidatorStepSerializer
+from ...core.gu.validatorstep.service import ValidatorStepService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/validatorsteps'
 route = Blueprint(
@@ -31,7 +31,7 @@ validatorstep_service = ValidatorStepService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-validatorstep')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-validatorstep')
 def store(auth: AuthEntity | None):
 	validated = validatorstep_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-validatorstep')
 def show(auth: AuthEntity | None, id: int): 
 	validatorstep = validatorstep_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-validatorstep')
 def update(auth: AuthEntity | None, id: int):
 	validated = validatorstep_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-validatorstep')
 def delete(auth: AuthEntity | None, id: int): 
 	validatorstep = validatorstep_service.delete(id)

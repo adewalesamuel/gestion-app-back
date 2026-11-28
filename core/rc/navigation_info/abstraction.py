@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.navigation_info import NavigationInfo
+from ....models.rc.navigation_info import NavigationInfo
 from .entity import NavigationInfoEntity
 
 class INavigationInfoFactory(ABC):

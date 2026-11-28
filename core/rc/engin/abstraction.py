@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.engin import Engin
+from ....models.rc.engin import Engin
 from .entity import EnginEntity
 
 class IEnginFactory(ABC):

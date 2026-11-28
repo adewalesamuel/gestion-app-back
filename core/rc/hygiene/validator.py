@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.hygiene import HygieneSchema
+from ....schemas.rc.hygiene import HygieneSchema
 from .abstraction import IHygieneValidator
 from .entity import HygieneEntity
 

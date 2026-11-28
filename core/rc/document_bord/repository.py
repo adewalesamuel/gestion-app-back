@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.document_bord import DocumentBord
+from ....models.rc.document_bord import DocumentBord
 from .abstraction import IDocumentBordFactory, IDocumentBordRepository
 from .entity import DocumentBordEntity
 

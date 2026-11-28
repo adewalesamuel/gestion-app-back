@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.demande.factory import DemandeFactory
-from ..core.demande.validator import DemandeValidator
-from ..core.demande.repository import DemandeRepository
-from ..core.demande.serializer import DemandeSerializer
-from ..core.demande.service import DemandeService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.demande.factory import DemandeFactory
+from ...core.gu.demande.validator import DemandeValidator
+from ...core.gu.demande.repository import DemandeRepository
+from ...core.gu.demande.serializer import DemandeSerializer
+from ...core.gu.demande.service import DemandeService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/demandes'
 route = Blueprint(
@@ -31,7 +31,7 @@ demande_service = DemandeService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-demande')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -89,7 +89,7 @@ def index_by_user(auth: AuthEntity):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-demande')
 def store(auth: AuthEntity | None):
 	validated = demande_validator.validate(
@@ -129,7 +129,7 @@ def store_by_user(auth: AuthEntity):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-demande')
 def show(auth: AuthEntity | None, id: int): 
 	demande = demande_service.find_by_id(id)
@@ -161,7 +161,7 @@ def show_by_user(auth: AuthEntity, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-demande')
 def update(auth: AuthEntity | None, id: int):
 	validated = demande_validator.validate(
@@ -201,7 +201,7 @@ def update_by_user(auth: AuthEntity, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-demande')
 def delete(auth: AuthEntity | None, id: int): 
 	demande = demande_service.delete(id)

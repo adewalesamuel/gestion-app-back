@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.navigation_info import NavigationInfo
+from ...models.rc.navigation_info import NavigationInfo
 
 class NavigationInfoSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,25 +16,10 @@ class NavigationInfoSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	zoneNavigation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	distanceCote = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	nombrePassagersMax = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	navigationNuit = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	navigationMauvaisTemps = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	zoneNavigation = auto_field(required=True)
+	distanceCote = auto_field(required=True)
+	nombrePassagersMax = auto_field(required=True)
+	navigationNuit = auto_field(required=True)
+	navigationMauvaisTemps = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

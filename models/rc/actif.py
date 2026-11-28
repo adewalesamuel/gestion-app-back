@@ -6,19 +6,20 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
+from ...core.rc.enum import AssetCategory, AssetPropriety, AssetType
 
 class Actif(Base):
 	__tablename__ = 'actifs'
 
 	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
-	typeActif: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
-	description: MappedColumn[str] = mapped_column(String(225) , nullable = False)
+	typeActif: MappedColumn[str] = mapped_column(Enum(AssetType) , nullable = False)
+	description: MappedColumn[str] = mapped_column(Text , nullable = True)
 	valeur: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	dateAcquisition: MappedColumn[date] = mapped_column(Date , nullable = False)
-	categorie: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	categorie: MappedColumn[str] = mapped_column(Enum(AssetCategory) , nullable = False)
 	designation: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	propriete: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	propriete: MappedColumn[str] = mapped_column(Enum(AssetCategory) , nullable = False)
 	nombre: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	situationGeographique: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	capaciteSuperficie: MappedColumn[str] = mapped_column(String(225) , nullable = False)

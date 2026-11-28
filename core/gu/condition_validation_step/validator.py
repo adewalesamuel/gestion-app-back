@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.condition_validation_step import ConditionValidationStepSchema
+from ....schemas.gu.condition_validation_step import ConditionValidationStepSchema
 from .abstraction import IConditionValidationStepValidator
 from .entity import ConditionValidationStepEntity
 
@@ -21,7 +21,6 @@ class ConditionValidationStepValidator(IConditionValidationStepValidator):
 		condition_validation_step = ConditionValidationStepEntity(
 			id=None,
 			step_id=data_to_dict.get('step_id', None),
-			condition_validation_step_id=data_to_dict.get('condition_validation_step_id', None),
 			name=data_to_dict.get('name', None),
 			conditionvalidation=data_to_dict.get('conditionvalidation', None),
 			created_at=None,

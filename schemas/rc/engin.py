@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.engin import Engin
+from ...models.rc.engin import Engin
 
 class EnginSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,18 +16,9 @@ class EnginSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	classification_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	proprietaire_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	operateur_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	classification_id = auto_field(required=True)
+	proprietaire_id = auto_field(required=True)
+	operateur_id = auto_field(required=True)
 	nom = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -68,33 +59,12 @@ class EnginSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	caracteristiques = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	coque = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	propulsion = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	documentsBord = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	equipementsProtectionIncendie = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	navigation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	hygiene = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	caracteristiques = auto_field(required=True)
+	coque = auto_field(required=True)
+	propulsion = auto_field(required=True)
+	documentsBord = auto_field(required=True)
+	equipementsProtectionIncendie = auto_field(required=True)
+	navigation = auto_field(required=True)
+	hygiene = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

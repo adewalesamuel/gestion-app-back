@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.family import FamilySchema
+from ....schemas.gu.family import FamilySchema
 from .abstraction import IFamilyValidator
 from .entity import FamilyEntity
 

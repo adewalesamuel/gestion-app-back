@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.propulsion import Propulsion
+from ....models.rc.propulsion import Propulsion
 from .entity import PropulsionEntity
 
 class IPropulsionFactory(ABC):

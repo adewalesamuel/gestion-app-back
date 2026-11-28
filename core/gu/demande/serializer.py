@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.demande import DemandeSchema
+from ....schemas.gu.demande import DemandeSchema
 from .abstraction import IDemandeFactory, IDemandeSerializer
 from .entity import DemandeEntity
 

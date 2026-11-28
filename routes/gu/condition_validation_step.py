@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.condition_validation_step.factory import ConditionValidationStepFactory
-from ..core.condition_validation_step.validator import ConditionValidationStepValidator
-from ..core.condition_validation_step.repository import ConditionValidationStepRepository
-from ..core.condition_validation_step.serializer import ConditionValidationStepSerializer
-from ..core.condition_validation_step.service import ConditionValidationStepService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.gu.condition_validation_step.factory import ConditionValidationStepFactory
+from ...core.gu.condition_validation_step.validator import ConditionValidationStepValidator
+from ...core.gu.condition_validation_step.repository import ConditionValidationStepRepository
+from ...core.gu.condition_validation_step.serializer import ConditionValidationStepSerializer
+from ...core.gu.condition_validation_step.service import ConditionValidationStepService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/condition-validation-steps'
 route = Blueprint(
@@ -31,7 +31,7 @@ condition_validation_step_service = ConditionValidationStepService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-condition_validation_step')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-condition_validation_step')
 def store(auth: AuthEntity | None):
 	validated = condition_validation_step_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-condition_validation_step')
 def show(auth: AuthEntity | None, id: int): 
 	condition_validation_step = condition_validation_step_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-condition_validation_step')
 def update(auth: AuthEntity | None, id: int):
 	validated = condition_validation_step_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-condition_validation_step')
 def delete(auth: AuthEntity | None, id: int): 
 	condition_validation_step = condition_validation_step_service.delete(id)

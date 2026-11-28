@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.step import Step
+from ...models.gu.step import Step
 
 class StepSchema(SQLAlchemySchema):
 	class Meta:
@@ -24,13 +24,7 @@ class StepSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	step_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	workflow_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	step_id = auto_field(required=True)
+	workflow_id = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

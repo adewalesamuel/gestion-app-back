@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.compte_bancaire import CompteBancaire
+from ...models.rc.compte_bancaire import CompteBancaire
 
 class CompteBancaireSchema(SQLAlchemySchema):
 	class Meta:

@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.masse_salariale import MasseSalariale
+from ....models.rc.masse_salariale import MasseSalariale
 from .abstraction import IMasseSalarialeFactory, IMasseSalarialeRepository
 from .entity import MasseSalarialeEntity
 

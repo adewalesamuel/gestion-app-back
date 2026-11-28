@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.actif import Actif
+from ....models.rc.actif import Actif
 from .abstraction import IActifFactory
 from .entity import ActifEntity
 

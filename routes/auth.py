@@ -8,9 +8,9 @@ from ..libs.crypto import PasslibCrypto
 
 # from ..utils.decorators import user_required, can
 from ..core.auth.validator import LoginValidator, RegisterValidator
-from ..core.user.repository import UserRepository
-from ..core.user.serializer import UserSerializer
-from ..core.user.factory import UserFactory
+from ..core.um.user.repository import UserRepository
+from ..core.um.user.serializer import UserSerializer
+from ..core.um.user.factory import UserFactory
 from ..core.auth.service import AuthService
 
 route = Blueprint(

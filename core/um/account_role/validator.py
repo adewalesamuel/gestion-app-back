@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.account_role import AccountRoleSchema
+from ....schemas.um.account_role import AccountRoleSchema
 from .abstraction import IAccountRoleValidator
 from .entity import AccountRoleEntity
 

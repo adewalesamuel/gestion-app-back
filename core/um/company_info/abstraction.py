@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.company_info import CompanyInfo
+from ....models.um.company_info import CompanyInfo
 from .entity import CompanyInfoEntity
 
 class ICompanyInfoFactory(ABC):

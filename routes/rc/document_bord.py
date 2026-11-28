@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.document_bord.factory import DocumentBordFactory
-from ..core.document_bord.validator import DocumentBordValidator
-from ..core.document_bord.repository import DocumentBordRepository
-from ..core.document_bord.serializer import DocumentBordSerializer
-from ..core.document_bord.service import DocumentBordService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.document_bord.factory import DocumentBordFactory
+from ...core.rc.document_bord.validator import DocumentBordValidator
+from ...core.rc.document_bord.repository import DocumentBordRepository
+from ...core.rc.document_bord.serializer import DocumentBordSerializer
+from ...core.rc.document_bord.service import DocumentBordService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/document-bords'
 route = Blueprint(
@@ -31,7 +31,7 @@ document_bord_service = DocumentBordService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-document_bord')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-document_bord')
 def store(auth: AuthEntity | None):
 	validated = document_bord_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-document_bord')
 def show(auth: AuthEntity | None, id: int): 
 	document_bord = document_bord_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-document_bord')
 def update(auth: AuthEntity | None, id: int):
 	validated = document_bord_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-document_bord')
 def delete(auth: AuthEntity | None, id: int): 
 	document_bord = document_bord_service.delete(id)

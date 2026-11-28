@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.classification import ClassificationSchema
+from ....schemas.rc.classification import ClassificationSchema
 from .abstraction import IClassificationFactory, IClassificationSerializer
 from .entity import ClassificationEntity
 

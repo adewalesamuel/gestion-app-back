@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.representant import Representant
+from ....models.rc.representant import Representant
 from .abstraction import IRepresentantFactory, IRepresentantRepository
 from .entity import RepresentantEntity
 
@@ -83,7 +83,6 @@ class RepresentantRepository(IRepresentantRepository):
 	def save(self, representant: RepresentantEntity) -> RepresentantEntity:
 		model = self.model()
 		
-		model.representant_id = representant.representant_id or model.representant_id
 		model.fonction = representant.fonction or model.fonction
 		
 		self.session.add(model)
@@ -105,7 +104,6 @@ class RepresentantRepository(IRepresentantRepository):
 
 		if model is None: return representant
 		
-		model.representant_id = representant.representant_id or model.representant_id
 		model.fonction = representant.fonction or model.fonction
 		
 		self.session.commit()

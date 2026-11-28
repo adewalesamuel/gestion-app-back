@@ -6,7 +6,8 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
+from ...core.rc.enum import PersonEntityType
 
 class PersonneMorale(Base):
 	__tablename__ = 'personne_morales'
@@ -14,7 +15,7 @@ class PersonneMorale(Base):
 	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
 	classification_id: MappedColumn[int] = mapped_column(BigInteger, ForeignKey('classifications.id', ondelete='CASCADE'), nullable = False)
 	classification = relationship('Classification', back_populates = 'personne_morales')
-	type: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	type: MappedColumn[str] = mapped_column(Enum(PersonEntityType) , nullable = False)
 	nomSociete: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	formeJuridique: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	dateCreation: MappedColumn[date] = mapped_column(Date , nullable = False)

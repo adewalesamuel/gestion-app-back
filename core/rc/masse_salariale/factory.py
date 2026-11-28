@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.masse_salariale import MasseSalariale
+from ....models.rc.masse_salariale import MasseSalariale
 from .abstraction import IMasseSalarialeFactory
 from .entity import MasseSalarialeEntity
 

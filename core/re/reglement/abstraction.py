@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.reglement import Reglement
+from ....models.re.reglement import Reglement
 from .entity import ReglementEntity
 
 class IReglementFactory(ABC):

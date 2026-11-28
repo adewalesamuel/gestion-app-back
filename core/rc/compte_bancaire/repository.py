@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.compte_bancaire import CompteBancaire
+from ....models.rc.compte_bancaire import CompteBancaire
 from .abstraction import ICompteBancaireFactory, ICompteBancaireRepository
 from .entity import CompteBancaireEntity
 

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.category import Category
+from ...models.gu.category import Category
 
 class CategorySchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class CategorySchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	category_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	category_id = auto_field(required=True)
 	categoryname = auto_field(
 		validate=validate.Length(max=225),
 		required=True

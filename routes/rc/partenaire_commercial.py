@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.partenaire_commercial.factory import PartenaireCommercialFactory
-from ..core.partenaire_commercial.validator import PartenaireCommercialValidator
-from ..core.partenaire_commercial.repository import PartenaireCommercialRepository
-from ..core.partenaire_commercial.serializer import PartenaireCommercialSerializer
-from ..core.partenaire_commercial.service import PartenaireCommercialService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.rc.partenaire_commercial.factory import PartenaireCommercialFactory
+from ...core.rc.partenaire_commercial.validator import PartenaireCommercialValidator
+from ...core.rc.partenaire_commercial.repository import PartenaireCommercialRepository
+from ...core.rc.partenaire_commercial.serializer import PartenaireCommercialSerializer
+from ...core.rc.partenaire_commercial.service import PartenaireCommercialService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/partenaire-commercials'
 route = Blueprint(
@@ -31,7 +31,7 @@ partenaire_commercial_service = PartenaireCommercialService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-partenaire_commercial')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-partenaire_commercial')
 def store(auth: AuthEntity | None):
 	validated = partenaire_commercial_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-partenaire_commercial')
 def show(auth: AuthEntity | None, id: int): 
 	partenaire_commercial = partenaire_commercial_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-partenaire_commercial')
 def update(auth: AuthEntity | None, id: int):
 	validated = partenaire_commercial_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-partenaire_commercial')
 def delete(auth: AuthEntity | None, id: int): 
 	partenaire_commercial = partenaire_commercial_service.delete(id)

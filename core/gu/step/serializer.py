@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.step import StepSchema
+from ....schemas.gu.step import StepSchema
 from .abstraction import IStepFactory, IStepSerializer
 from .entity import StepEntity
 

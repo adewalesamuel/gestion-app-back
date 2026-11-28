@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.company_info import CompanyInfoSchema
+from ....schemas.um.company_info import CompanyInfoSchema
 from .abstraction import ICompanyInfoValidator
 from .entity import CompanyInfoEntity
 

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.demarche import Demarche
+from ....models.gu.demarche import Demarche
 from .abstraction import IDemarcheFactory
 from .entity import DemarcheEntity
 
@@ -13,7 +13,6 @@ class DemarcheFactory(IDemarcheFactory):
 		return Demarche(
 			id=demarche.id,
 			family_id=demarche.family_id,
-			parentDemarche_id=demarche.parentDemarche_id,
 			code=demarche.code,
 			title=demarche.title,
 			price=demarche.price,
@@ -28,7 +27,6 @@ class DemarcheFactory(IDemarcheFactory):
 		return DemarcheEntity(
 			id=model.id,
 			family_id=model.family_id,
-			parentDemarche_id=model.parentDemarche_id,
 			code=model.code,
 			title=model.title,
 			price=model.price,

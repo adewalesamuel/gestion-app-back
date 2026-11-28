@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.notification import Notification
+from ....models.re.notification import Notification
 from .entity import NotificationEntity
 
 class INotificationFactory(ABC):

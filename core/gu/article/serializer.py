@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.article import ArticleSchema
+from ....schemas.gu.article import ArticleSchema
 from .abstraction import IArticleFactory, IArticleSerializer
 from .entity import ArticleEntity
 

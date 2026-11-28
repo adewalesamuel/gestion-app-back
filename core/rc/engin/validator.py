@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.engin import EnginSchema
+from ....schemas.rc.engin import EnginSchema
 from .abstraction import IEnginValidator
 from .entity import EnginEntity
 

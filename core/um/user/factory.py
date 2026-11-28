@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.user import User
+from ....models.um.user import User
 from .abstraction import IUserFactory
 from .entity import UserEntity
 
@@ -17,7 +17,7 @@ class UserFactory(IUserFactory):
 			email=user.email,
 			passowrd=user.passowrd,
 			status=user.status,
-			metadata=user.metadata,
+			metadata_=user.metadata_,
 			created_at=self.parse_str_to_date(user.created_at),
 			updated_at=self.parse_str_to_date(user.updated_at),
 			deleted_at=self.parse_str_to_date(user.deleted_at),
@@ -31,7 +31,7 @@ class UserFactory(IUserFactory):
 			email=model.email,
 			passowrd=model.passowrd,
 			status=model.status,
-			metadata=model.metadata,
+			metadata_=model.metadata_,
 			created_at=model.created_at.__str__(),
 			updated_at=model.updated_at.__str__(),
 			deleted_at=model.deleted_at.__str__(),

@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.hygiene import Hygiene
+from ....models.rc.hygiene import Hygiene
 from .abstraction import IHygieneFactory
 from .entity import HygieneEntity
 

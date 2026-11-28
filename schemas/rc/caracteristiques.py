@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.caracteristiques import Caracteristiques
+from ...models.rc.caracteristiques import Caracteristiques
 
 class CaracteristiquesSchema(SQLAlchemySchema):
 	class Meta:

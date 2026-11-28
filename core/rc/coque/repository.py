@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.coque import Coque
+from ....models.rc.coque import Coque
 from .abstraction import ICoqueFactory, ICoqueRepository
 from .entity import CoqueEntity
 

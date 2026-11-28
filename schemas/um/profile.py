@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.profile import Profile
+from ...models.um.profile import Profile
 
 class ProfileSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class ProfileSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	user_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	user_id = auto_field(required=True)
 	lastname = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -28,12 +25,12 @@ class ProfileSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	birthdate = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	birthdate = auto_field(required=True)
 	email = auto_field(
-		validate=validate.Length(max=225),
+		validate=[
+			validate.Email(),
+			validate.Length(max=225)
+		],
 		required=True
 	)
 	nationality = auto_field(
@@ -68,13 +65,7 @@ class ProfileSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	floor = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	door = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	floor = auto_field(required=True)
+	door = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

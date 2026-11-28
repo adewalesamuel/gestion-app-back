@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.adresse import Adresse
+from ....models.rc.adresse import Adresse
 from .abstraction import IAdresseFactory
 from .entity import AdresseEntity
 

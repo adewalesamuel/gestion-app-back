@@ -6,7 +6,7 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
 
 class PaymentTypeField(Base):
 	__tablename__ = 'payment_type_fields'
@@ -17,11 +17,11 @@ class PaymentTypeField(Base):
 	fieldName: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	fieldLabel: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	fieldType: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	required: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
+	required: MappedColumn[bool] = mapped_column(Boolean , nullable = False, default = True)
 	displayOrder: MappedColumn[int] = mapped_column(Integer , nullable = False)
 	placeholder: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	logoUrl: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	deleted: MappedColumn[bool] = mapped_column(Boolean , nullable = False)
+	deleted: MappedColumn[bool] = mapped_column(Boolean , nullable = False, default = True)
 	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
 	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)
 	deleted_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = True, default = None)

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.validatorstep import ValidatorStep
+from ....models.gu.validatorstep import ValidatorStep
 from .entity import ValidatorStepEntity
 
 class IValidatorStepFactory(ABC):

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.equipement_protection import EquipementProtection
+from ....models.rc.equipement_protection import EquipementProtection
 from .entity import EquipementProtectionEntity
 
 class IEquipementProtectionFactory(ABC):

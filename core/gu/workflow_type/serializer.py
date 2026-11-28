@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.workflow_type import WorkflowTypeSchema
+from ....schemas.gu.workflow_type import WorkflowTypeSchema
 from .abstraction import IWorkflowTypeFactory, IWorkflowTypeSerializer
 from .entity import WorkflowTypeEntity
 

@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.navigation_info import NavigationInfoSchema
+from ....schemas.rc.navigation_info import NavigationInfoSchema
 from .abstraction import INavigationInfoValidator
 from .entity import NavigationInfoEntity
 

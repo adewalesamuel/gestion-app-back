@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.condition_validation_step import ConditionValidationStep
+from ....models.gu.condition_validation_step import ConditionValidationStep
 from .entity import ConditionValidationStepEntity
 
 class IConditionValidationStepFactory(ABC):

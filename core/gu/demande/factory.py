@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.demande import Demande
+from ....models.gu.demande import Demande
 from .abstraction import IDemandeFactory
 from .entity import DemandeEntity
 
@@ -13,7 +13,6 @@ class DemandeFactory(IDemandeFactory):
 		return Demande(
 			id=demande.id,
 			demarche_id=demande.demarche_id,
-			demande_id=demande.demande_id,
 			step_id=demande.step_id,
 			user_id=demande.user_id,
 			code=demande.code,
@@ -33,7 +32,6 @@ class DemandeFactory(IDemandeFactory):
 		return DemandeEntity(
 			id=model.id,
 			demarche_id=model.demarche_id,
-			demande_id=model.demande_id,
 			step_id=model.step_id,
 			user_id=model.user_id,
 			code=model.code,

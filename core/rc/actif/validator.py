@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.actif import ActifSchema
+from ....schemas.rc.actif import ActifSchema
 from .abstraction import IActifValidator
 from .entity import ActifEntity
 

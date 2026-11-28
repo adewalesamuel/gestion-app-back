@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.personne import PersonneSchema
+from ....schemas.rc.personne import PersonneSchema
 from .abstraction import IPersonneFactory, IPersonneSerializer
 from .entity import PersonneEntity
 

@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.suivi_workflow import SuiviWorkflow
+from ...models.re.suivi_workflow import SuiviWorkflow
 
 class SuiviWorkflowSchema(SQLAlchemySchema):
 	class Meta:
@@ -16,10 +16,7 @@ class SuiviWorkflowSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	ordre_recette_id = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	ordre_recette_id = auto_field(required=True)
 	etape_actuelle = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -28,10 +25,7 @@ class SuiviWorkflowSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	date_etape = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	date_etape = auto_field(required=True)
 	statut = auto_field(
 		validate=validate.Length(max=225),
 		required=True

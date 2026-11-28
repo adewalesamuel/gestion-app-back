@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.task import TaskSchema
+from ....schemas.gu.task import TaskSchema
 from .abstraction import ITaskValidator
 from .entity import TaskEntity
 

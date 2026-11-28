@@ -7,7 +7,7 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ..models.effectif import Effectif
+from ...models.rc.effectif import Effectif
 
 class EffectifSchema(SQLAlchemySchema):
 	class Meta:
@@ -20,18 +20,12 @@ class EffectifSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	parCategorie = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	parCategorie = auto_field(required=True)
 	total = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	nationalites = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	nationalites = auto_field(required=True)
 	previsionnel = auto_field(
 		validate=validate.Length(max=225),
 		required=True

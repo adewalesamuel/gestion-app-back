@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.demarche import DemarcheSchema
+from ....schemas.gu.demarche import DemarcheSchema
 from .abstraction import IDemarcheValidator
 from .entity import DemarcheEntity
 
@@ -21,7 +21,6 @@ class DemarcheValidator(IDemarcheValidator):
 		demarche = DemarcheEntity(
 			id=None,
 			family_id=data_to_dict.get('family_id', None),
-			parentDemarche_id=data_to_dict.get('parentDemarche_id', None),
 			code=data_to_dict.get('code', None),
 			title=data_to_dict.get('title', None),
 			price=data_to_dict.get('price', None),

@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ...models.adresse import Adresse
+from ....models.rc.adresse import Adresse
 from .entity import AdresseEntity
 
 class IAdresseFactory(ABC):

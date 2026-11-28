@@ -1,6 +1,6 @@
 from typing import Any
 
-from ...schemas.workflow_type import WorkflowTypeSchema
+from ....schemas.gu.workflow_type import WorkflowTypeSchema
 from .abstraction import IWorkflowTypeValidator
 from .entity import WorkflowTypeEntity
 

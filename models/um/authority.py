@@ -6,7 +6,7 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
 
 class Authority(Base):
 	__tablename__ = 'authoritys'
@@ -15,7 +15,7 @@ class Authority(Base):
 	user_id: MappedColumn[int] = mapped_column(BigInteger, ForeignKey('users.id', ondelete='CASCADE'), nullable = False)
 	user = relationship('User', back_populates = 'authoritys')
 	name: MappedColumn[str] = mapped_column(String(225) , nullable = False)
-	description: MappedColumn[str] = mapped_column(Text , nullable = False)
+	description: MappedColumn[str] = mapped_column(Text , nullable = True)
 	permissions: MappedColumn[dict] = mapped_column(JSON , nullable = False)
 	created_at: MappedColumn[datetime] = mapped_column(DateTime, nullable = False, server_default = func.now())
 	updated_at: MappedColumn[datetime] = mapped_column(DateTime, onupdate=func.now(), nullable=True)

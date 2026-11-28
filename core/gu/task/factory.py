@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ...models.task import Task
+from ....models.gu.task import Task
 from .abstraction import ITaskFactory
 from .entity import TaskEntity
 

@@ -1,6 +1,6 @@
 from typing import Any, List
 
-from ...schemas.actif import ActifSchema
+from ....schemas.rc.actif import ActifSchema
 from .abstraction import IActifFactory, IActifSerializer
 from .entity import ActifEntity
 

@@ -2,16 +2,16 @@ from http import HTTPStatus
 from flask import Blueprint, request, jsonify
 from werkzeug.exceptions import Unauthorized
 
-from .. import config
-from ..db import session
-from ..constants import MAX_PAGE_SIZE
-from ..utils.decorators import user_required#, can, admin_required 
-from ..core.bank.factory import BankFactory
-from ..core.bank.validator import BankValidator
-from ..core.bank.repository import BankRepository
-from ..core.bank.serializer import BankSerializer
-from ..core.bank.service import BankService
-from ..core.auth.entity import AuthEntity
+from ... import config
+from ...db import session
+from ...constants import MAX_PAGE_SIZE
+from ...utils.decorators import user_required#, can, admin_required 
+from ...core.um.bank.factory import BankFactory
+from ...core.um.bank.validator import BankValidator
+from ...core.um.bank.repository import BankRepository
+from ...core.um.bank.serializer import BankSerializer
+from ...core.um.bank.service import BankService
+from ...core.auth.entity import AuthEntity
 
 ENDPOINT = '/banks'
 route = Blueprint(
@@ -31,7 +31,7 @@ bank_service = BankService(
 )
 
 @route.get(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('index-bank')
 def index(auth: AuthEntity | None):
 	response = {'success': True}
@@ -59,7 +59,7 @@ def index(auth: AuthEntity | None):
 
 
 @route.post(f'{ENDPOINT}')
-# @admin_required
+@user_required
 # @can('store-bank')
 def store(auth: AuthEntity | None):
 	validated = bank_validator.validate(
@@ -77,7 +77,7 @@ def store(auth: AuthEntity | None):
 
 
 @route.get(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('show-bank')
 def show(auth: AuthEntity | None, id: int): 
 	bank = bank_service.find_by_id(id)
@@ -91,7 +91,7 @@ def show(auth: AuthEntity | None, id: int):
 
 
 @route.put(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('update-bank')
 def update(auth: AuthEntity | None, id: int):
 	validated = bank_validator.validate(
@@ -110,7 +110,7 @@ def update(auth: AuthEntity | None, id: int):
 
 
 @route.delete(f'{ENDPOINT}/<int:id>')
-# @admin_required
+@user_required
 # @can('delete-bank')
 def delete(auth: AuthEntity | None, id: int): 
 	bank = bank_service.delete(id)

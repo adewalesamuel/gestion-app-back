@@ -6,13 +6,14 @@ from sqlalchemy import (
 	Enum, ForeignKey, func, text, inspect
 )
 from sqlalchemy.orm import MappedColumn, relationship, mapped_column
-from ..db import Base
+from ...db import Base
+from ...core.rc.enum import DocumentNature
 
 class DocumentBord(Base):
 	__tablename__ = 'document_bords'
 
 	id: MappedColumn[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
-	typeDocument: MappedColumn[str] = mapped_column(Enum('pending', 'canceled', 'validated') , nullable = False)
+	typeDocument: MappedColumn[str] = mapped_column(Enum(DocumentNature) , nullable = False)
 	numeroDocument: MappedColumn[str] = mapped_column(String(225) , nullable = False)
 	dateEmission: MappedColumn[date] = mapped_column(Date , nullable = False)
 	dateExpiration: MappedColumn[date] = mapped_column(Date , nullable = False)

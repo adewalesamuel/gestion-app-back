@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ...models.classification import Classification
+from ....models.rc.classification import Classification
 from .abstraction import IClassificationFactory, IClassificationRepository
 from .entity import ClassificationEntity
 
@@ -83,7 +83,6 @@ class ClassificationRepository(IClassificationRepository):
 	def save(self, classification: ClassificationEntity) -> ClassificationEntity:
 		model = self.model()
 		
-		model.classification_id = classification.classification_id or model.classification_id
 		model.code = classification.code or model.code
 		model.libelle = classification.libelle or model.libelle
 		
@@ -106,7 +105,6 @@ class ClassificationRepository(IClassificationRepository):
 
 		if model is None: return classification
 		
-		model.classification_id = classification.classification_id or model.classification_id
 		model.code = classification.code or model.code
 		model.libelle = classification.libelle or model.libelle
 		
