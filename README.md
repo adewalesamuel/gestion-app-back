@@ -18,8 +18,6 @@ pip install -r requirements.txt
 
 ## Running the Project
 
-flask run
-# or
-python app.py
+flask --app . run
 
 Available at http://127.0.0.1:5000
