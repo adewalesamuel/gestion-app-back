@@ -88,6 +88,7 @@ from .routes.um.document import route as um_document_route
 from .routes.um.filiation import route as filiation_route
 from .routes.um.permission import route as permission_route
 from .routes.um.profile import route as um_profile_route
+from .routes.um.user import route as user_route
 
 
 def create_app():
@@ -179,6 +180,7 @@ def create_app():
     app.register_blueprint(filiation_route)
     app.register_blueprint(permission_route)
     app.register_blueprint(um_profile_route)
+    app.register_blueprint(user_route)
 
     app.register_error_handler(Exception, handle_error) # type: ignore
 

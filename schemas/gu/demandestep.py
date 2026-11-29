@@ -29,12 +29,9 @@ class DemandeStepSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	active = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	active = auto_field(required=True)
 	status = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	endDate = auto_field(required=True)

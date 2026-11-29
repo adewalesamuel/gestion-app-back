@@ -17,13 +17,10 @@ class EquipementSauvetageSchema(SQLAlchemySchema):
 
 	id = auto_field(dump_only=True)
 	typeEquipement = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	quantite = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	quantite = auto_field(required=True)
 	marque = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -32,13 +29,7 @@ class EquipementSauvetageSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateFabrication = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	dateDerniereVerification = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateFabrication = auto_field(required=True)
+	dateDerniereVerification = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

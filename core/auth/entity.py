@@ -3,6 +3,7 @@ from dataclasses import dataclass
 @dataclass
 class AuthEntity:
     id: int | None
+    username: str | None
     email: str | None
     passowrd: str | None
 

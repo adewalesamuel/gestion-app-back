@@ -18,7 +18,7 @@ class PersonnePhysiqueSchema(SQLAlchemySchema):
 	id = auto_field(dump_only=True)
 	classification_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	nom = auto_field(
@@ -29,10 +29,7 @@ class PersonnePhysiqueSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateNaissance = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateNaissance = auto_field(required=True)
 	lieuNaissance = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -49,14 +46,8 @@ class PersonnePhysiqueSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	natureDocument = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	groupeSanguin = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	natureDocument = auto_field(required=True)
+	groupeSanguin = auto_field(required=True)
 	visage = auto_field(
 		validate=validate.Length(max=225),
 		required=True

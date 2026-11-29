@@ -56,6 +56,7 @@ class JwtSessionManager(IStatelessSessionManager):
         )
         auth = AuthEntity(
             id=decoded.get(f'{self.entity_type}_id', None),
+            username=None,
             email=None,
             passowrd=None
         )

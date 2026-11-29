@@ -22,7 +22,7 @@ class ValidatorStepSchema(SQLAlchemySchema):
 		required=True
 	)
 	status = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	comment = auto_field(

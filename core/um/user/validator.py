@@ -25,7 +25,7 @@ class UserValidator(IUserValidator):
 			email=data_to_dict.get('email', None),
 			passowrd=data_to_dict.get('passowrd', None),
 			status=data_to_dict.get('status', None),
-			metadata=data_to_dict.get('metadata', None),
+			metadata_=data_to_dict.get('metadata_', None),
 			created_at=None,
 			updated_at=None,
 			deleted_at=None,

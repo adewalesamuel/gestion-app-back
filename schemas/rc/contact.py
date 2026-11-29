@@ -17,7 +17,7 @@ class ContactSchema(SQLAlchemySchema):
 
 	id = auto_field(dump_only=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	valeur = auto_field(

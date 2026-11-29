@@ -16,21 +16,12 @@ class ActifSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	typeActif = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	typeActif = auto_field(required=True)
 	description = auto_field(required=False)
-	valeur = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	dateAcquisition = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	valeur = auto_field(required=True)
+	dateAcquisition = auto_field(required=True)
 	categorie = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	designation = auto_field(

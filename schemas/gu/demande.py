@@ -36,13 +36,10 @@ class DemandeSchema(SQLAlchemySchema):
 		required=True
 	)
 	status = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	active = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	active = auto_field(required=True)
 	position = auto_field(
 		validate=validate.Length(max=225),
 		required=True

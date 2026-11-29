@@ -16,25 +16,10 @@ class MasseSalarialeSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	annee = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	administratif = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	technique = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	autres = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	total = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	annee = auto_field(required=True)
+	administratif = auto_field(required=True)
+	technique = auto_field(required=True)
+	autres = auto_field(required=True)
+	total = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

@@ -31,7 +31,7 @@ class NotificationSchema(SQLAlchemySchema):
 	)
 	date_envoi = auto_field(required=True)
 	statut_envoi = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

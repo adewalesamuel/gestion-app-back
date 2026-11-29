@@ -18,7 +18,7 @@ class PersonneSchema(SQLAlchemySchema):
 	id = auto_field(dump_only=True)
 	classification_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	nom = auto_field(
@@ -29,10 +29,7 @@ class PersonneSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateNaissance = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateNaissance = auto_field(required=True)
 	lieuNaissance = auto_field(
 		validate=validate.Length(max=225),
 		required=True

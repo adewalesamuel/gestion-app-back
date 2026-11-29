@@ -21,7 +21,7 @@ class PartenaireCommercialSchema(SQLAlchemySchema):
 		required=True
 	)
 	typeActivite = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	nationalite = auto_field(
@@ -29,7 +29,7 @@ class PartenaireCommercialSchema(SQLAlchemySchema):
 		required=True
 	)
 	naturePartenariat = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	adresse = auto_field(required=True)

@@ -16,26 +16,11 @@ class InvestissementSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	typeInvestissement = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantPrevu = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	datePrevisionnelle = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	typeInvestissement = auto_field(required=True)
+	montantPrevu = auto_field(required=True)
+	datePrevisionnelle = auto_field(required=True)
 	description = auto_field(required=False)
-	annee = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantPrevisionnel = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	annee = auto_field(required=True)
+	montantPrevisionnel = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

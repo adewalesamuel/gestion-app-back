@@ -19,13 +19,13 @@ class PermisSchema(SQLAlchemySchema):
 	dossier_permis_id = auto_field(required=True)
 	examen_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	date_delivrance = auto_field(required=True)
 	date_expiration = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

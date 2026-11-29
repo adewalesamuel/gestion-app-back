@@ -29,9 +29,6 @@ class WorkflowSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	isactive = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	isactive = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

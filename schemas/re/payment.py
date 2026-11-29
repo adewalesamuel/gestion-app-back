@@ -21,18 +21,12 @@ class PaymentSchema(SQLAlchemySchema):
 		required=True
 	)
 	amount = auto_field(required=True)
-	sourceType = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	paymentMethod = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	sourceType = auto_field(required=True)
+	paymentMethod = auto_field(required=True)
 	comment = auto_field(required=True)
 	extraFields = auto_field(required=True)
 	status = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

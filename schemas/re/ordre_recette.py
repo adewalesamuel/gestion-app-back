@@ -21,11 +21,11 @@ class OrdreRecetteSchema(SQLAlchemySchema):
 		required=True
 	)
 	typeContribuable = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	emailContribuable = auto_field(
-		validate=validate.Length(max=225),
+		validate=validate.Email(),
 		required=True
 	)
 	telephoneContribuable = auto_field(
@@ -33,47 +33,29 @@ class OrdreRecetteSchema(SQLAlchemySchema):
 		required=True
 	)
 	natureRecette = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	montantTotal = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantPaye = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantRestant = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	montantTotal = auto_field(required=True)
+	montantPaye = auto_field(required=True)
+	montantRestant = auto_field(required=True)
 	devise = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	dateEcheance = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateEcheance = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	dateCreation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	dateValidation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateCreation = auto_field(required=True)
+	dateValidation = auto_field(required=True)
 	source = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	referenceDemandeSource = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	creeParUtilisateur = auto_field(

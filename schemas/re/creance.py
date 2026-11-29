@@ -22,44 +22,23 @@ class CreanceSchema(SQLAlchemySchema):
 		required=True
 	)
 	typeCreance = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	montantInitial = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantPaye = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	montantRestant = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	montantInitial = auto_field(required=True)
+	montantPaye = auto_field(required=True)
+	montantRestant = auto_field(required=True)
 	devise = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	dateEcheance = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateEcheance = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	dateCreation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	joursDeRetard = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	tauxPaiement = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateCreation = auto_field(required=True)
+	joursDeRetard = auto_field(required=True)
+	tauxPaiement = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

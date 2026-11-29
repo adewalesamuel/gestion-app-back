@@ -16,10 +16,7 @@ class PropulsionSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	typePropulsion = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	typePropulsion = auto_field(required=True)
 	nombreMoteurs = auto_field(required=True)
 	puissanceTotale = auto_field(required=True)
 	carburant = auto_field(

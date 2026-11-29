@@ -19,7 +19,7 @@ class DossierPermisSchema(SQLAlchemySchema):
 	demande_permis_id = auto_field(required=True)
 	eleve_id = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

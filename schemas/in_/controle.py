@@ -19,7 +19,7 @@ class ControleSchema(SQLAlchemySchema):
 	navire_id = auto_field(required=True)
 	date_controle = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	motif = auto_field(

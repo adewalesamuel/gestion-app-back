@@ -24,17 +24,14 @@ class EnginSchema(SQLAlchemySchema):
 		required=True
 	)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	immatriculation = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateImmatriculation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateImmatriculation = auto_field(required=True)
 	pavillon = auto_field(
 		validate=validate.Length(max=225),
 		required=True

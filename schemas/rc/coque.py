@@ -26,26 +26,20 @@ class CoqueSchema(SQLAlchemySchema):
 	)
 	nomnreCoques = auto_field(required=True)
 	typeCoque = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	dateProchaineInspection = auto_field(required=True)
 	nature = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	passageASecAnnee = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	passageASecAnnee = auto_field(required=True)
 	etatGeneral = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
 	assechement = auto_field(required=True)
-	ouvertureEtanche = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	ouvertureEtanche = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

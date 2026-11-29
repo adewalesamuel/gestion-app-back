@@ -11,11 +11,9 @@ class RegisterSchema(Schema):
     class Meta:
         unknown = EXCLUDE
 
-    first_name = fields.Str(
-        validate=validate.Length(max=225)
-    )
-    last_name = fields.Str(
-        validate=validate.Length(max=225)
+    username = fields.Str(
+        validate=validate.Length(min=3, max=225),
+        required=True
     )
     email = fields.Email(
         validate=[

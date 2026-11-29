@@ -18,7 +18,7 @@ class DocumentSchema(SQLAlchemySchema):
 	id = auto_field(dump_only=True)
 	profile_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	number = auto_field(required=True)

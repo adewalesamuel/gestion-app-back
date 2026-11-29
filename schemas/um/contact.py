@@ -19,7 +19,7 @@ class ContactSchema(SQLAlchemySchema):
 	profile_id = auto_field(required=True)
 	company_info_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	valeur = auto_field(

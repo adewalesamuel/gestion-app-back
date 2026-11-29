@@ -17,16 +17,13 @@ class ReglementSchema(SQLAlchemySchema):
 
 	id = auto_field(dump_only=True)
 	ordre_recette_id = auto_field(required=True)
-	montant = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	montant = auto_field(required=True)
 	devise = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	modeReglement = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	lieuPaiement = auto_field(
@@ -37,16 +34,10 @@ class ReglementSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	datePaiement = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	dateEnregistrement = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	datePaiement = auto_field(required=True)
+	dateEnregistrement = auto_field(required=True)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

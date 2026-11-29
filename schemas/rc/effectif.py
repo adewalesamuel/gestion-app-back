@@ -21,10 +21,7 @@ class EffectifSchema(SQLAlchemySchema):
 		required=True
 	)
 	parCategorie = auto_field(required=True)
-	total = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	total = auto_field(required=True)
 	nationalites = auto_field(required=True)
 	previsionnel = auto_field(
 		validate=validate.Length(max=225),

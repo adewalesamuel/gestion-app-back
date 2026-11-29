@@ -26,11 +26,11 @@ class ReclamationSchema(SQLAlchemySchema):
 		required=True
 	)
 	typeReclamation = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	criticite = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	objet = auto_field(
@@ -39,12 +39,9 @@ class ReclamationSchema(SQLAlchemySchema):
 	)
 	description = auto_field(required=False)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
-	dateCreation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateCreation = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

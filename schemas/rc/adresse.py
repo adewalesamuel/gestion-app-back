@@ -20,22 +20,13 @@ class AdresseSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	numero = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	numero = auto_field(required=True)
 	immeuble = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	etage = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	porte = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	etage = auto_field(required=True)
+	porte = auto_field(required=True)
 	commune = auto_field(
 		validate=validate.Length(max=225),
 		required=True

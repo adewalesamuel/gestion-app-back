@@ -16,22 +16,13 @@ class DocumentBordSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	typeDocument = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	typeDocument = auto_field(required=True)
 	numeroDocument = auto_field(
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateEmission = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	dateExpiration = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateEmission = auto_field(required=True)
+	dateExpiration = auto_field(required=True)
 	organismeEmetteur = auto_field(
 		validate=validate.Length(max=225),
 		required=True

@@ -25,18 +25,9 @@ class PaymentTypeFieldSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	fieldType = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	required = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	displayOrder = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	fieldType = auto_field(required=True)
+	required = auto_field(required=True)
+	displayOrder = auto_field(required=True)
 	placeholder = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -45,9 +36,6 @@ class PaymentTypeFieldSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	deleted = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	deleted = auto_field(required=True)
 	created_at = auto_field(dump_only=True)
 	updated_at = auto_field(dump_only=True)

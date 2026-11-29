@@ -18,7 +18,7 @@ class ExamenSchema(SQLAlchemySchema):
 	id = auto_field(dump_only=True)
 	demande_permis_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	date_examen = auto_field(required=True)
@@ -27,7 +27,7 @@ class ExamenSchema(SQLAlchemySchema):
 		required=True
 	)
 	statut = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	created_at = auto_field(dump_only=True)

@@ -18,7 +18,7 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 	id = auto_field(dump_only=True)
 	classification_id = auto_field(required=True)
 	type = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	nomSociete = auto_field(
@@ -29,10 +29,7 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 		validate=validate.Length(max=225),
 		required=True
 	)
-	dateCreation = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	dateCreation = auto_field(required=True)
 	siegeSocial = auto_field(
 		validate=validate.Length(max=225),
 		required=True
@@ -42,18 +39,9 @@ class PersonneMoraleSchema(SQLAlchemySchema):
 		required=True
 	)
 	portsActvites = auto_field(required=True)
-	capitalSocial = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	partIvoirienne = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
-	compteContribuable = auto_field(
-		validate=validate.Length(max=225),
-		required=True
-	)
+	capitalSocial = auto_field(required=True)
+	partIvoirienne = auto_field(required=True)
+	compteContribuable = auto_field(required=True)
 	actifs = auto_field(required=True)
 	compteBancaires = auto_field(required=True)
 	partenaires = auto_field(required=True)

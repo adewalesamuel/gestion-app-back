@@ -37,7 +37,7 @@ class UserSchema(SQLAlchemySchema):
 		load_only=True
 	)
 	status = auto_field(
-		validate=validate.Length(max=225),
+		validate=None,
 		required=True
 	)
 	metadata_ = auto_field(required=True)
