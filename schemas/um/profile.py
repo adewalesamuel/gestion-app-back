@@ -7,11 +7,11 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ...models.um.profile import Profile
+from ...models.um.profile import UM_Profile
 
 class ProfileSchema(SQLAlchemySchema):
 	class Meta:
-		model = Profile
+		model = UM_Profile
 		load_instance = True
 		unknown = EXCLUDE
 

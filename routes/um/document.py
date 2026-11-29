@@ -13,9 +13,9 @@ from ...core.um.document.serializer import DocumentSerializer
 from ...core.um.document.service import DocumentService
 from ...core.auth.entity import AuthEntity
 
-ENDPOINT = '/documents'
+ENDPOINT = '/um-documents'
 route = Blueprint(
-	'document', 
+	'um_document', 
 	__name__, 
 	url_prefix = config.app.get('API_PREFIX')
 )

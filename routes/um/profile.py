@@ -13,9 +13,9 @@ from ...core.um.profile.serializer import ProfileSerializer
 from ...core.um.profile.service import ProfileService
 from ...core.auth.entity import AuthEntity
 
-ENDPOINT = '/profiles'
+ENDPOINT = '/um-profiles'
 route = Blueprint(
-	'profile', 
+	'um_profile', 
 	__name__, 
 	url_prefix = config.app.get('API_PREFIX')
 )

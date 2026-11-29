@@ -13,9 +13,9 @@ from ...core.gu.document.serializer import DocumentSerializer
 from ...core.gu.document.service import DocumentService
 from ...core.auth.entity import AuthEntity
 
-ENDPOINT = '/documents'
+ENDPOINT = '/gu-documents'
 route = Blueprint(
-	'document', 
+	'gu_document', 
 	__name__, 
 	url_prefix = config.app.get('API_PREFIX')
 )

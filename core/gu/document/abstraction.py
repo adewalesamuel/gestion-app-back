@@ -1,15 +1,15 @@
 from abc import ABC, abstractmethod
 from typing import Any, List
 
-from ....models.gu.document import Document
+from ....models.gu.document import GU_Document
 from .entity import DocumentEntity
 
 class IDocumentFactory(ABC):
 	@abstractmethod
-	def entity_to_model(self, document: DocumentEntity) -> Document: ...
+	def entity_to_model(self, document: DocumentEntity) -> GU_Document: ...
 	
 	@abstractmethod
-	def model_to_entity(self, model: Document) -> DocumentEntity: ...
+	def model_to_entity(self, model: GU_Document) -> DocumentEntity: ...
 
 	
 class IDocumentValidator(ABC):

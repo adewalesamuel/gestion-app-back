@@ -3,7 +3,7 @@ from dataclasses import dataclass
 @dataclass
 class CompanyInfoEntity:
 	id: int | None
-	account_id: int | None
+	user_id: int | None
 	name: str | None
 	email: str | None
 	city: str | None

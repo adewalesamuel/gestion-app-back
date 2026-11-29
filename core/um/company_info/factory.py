@@ -12,7 +12,7 @@ class CompanyInfoFactory(ICompanyInfoFactory):
 	def entity_to_model(self, company_info: CompanyInfoEntity) -> CompanyInfo:
 		return CompanyInfo(
 			id=company_info.id,
-			account_id=company_info.account_id,
+			user_id=company_info.user_id,
 			name=company_info.name,
 			email=company_info.email,
 			city=company_info.city,
@@ -30,7 +30,7 @@ class CompanyInfoFactory(ICompanyInfoFactory):
 	def model_to_entity(self, model: CompanyInfo) -> CompanyInfoEntity:
 		return CompanyInfoEntity(
 			id=model.id,
-			account_id=model.account_id,
+			user_id=model.user_id,
 			name=model.name,
 			email=model.email,
 			city=model.city,

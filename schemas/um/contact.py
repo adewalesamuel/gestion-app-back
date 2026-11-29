@@ -7,11 +7,11 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ...models.um.contact import Contact
+from ...models.um.contact import UM_Contact
 
 class ContactSchema(SQLAlchemySchema):
 	class Meta:
-		model = Contact
+		model = UM_Contact
 		load_instance = True
 		unknown = EXCLUDE
 

@@ -13,9 +13,9 @@ from ...core.um.contact.serializer import ContactSerializer
 from ...core.um.contact.service import ContactService
 from ...core.auth.entity import AuthEntity
 
-ENDPOINT = '/contacts'
+ENDPOINT = '/um-contacts'
 route = Blueprint(
-	'contact', 
+	'um_contact', 
 	__name__, 
 	url_prefix = config.app.get('API_PREFIX')
 )

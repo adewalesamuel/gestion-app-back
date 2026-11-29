@@ -7,11 +7,11 @@ from marshmallow import (
 	EXCLUDE
 )
 from marshmallow_sqlalchemy import SQLAlchemySchema, auto_field
-from ...models.gu.document import Document
+from ...models.gu.document import GU_Document
 
 class DocumentSchema(SQLAlchemySchema):
 	class Meta:
-		model = Document
+		model = GU_Document
 		load_instance = True
 		unknown = EXCLUDE
 

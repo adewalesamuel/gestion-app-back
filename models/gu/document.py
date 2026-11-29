@@ -9,8 +9,8 @@ from sqlalchemy.orm import Mapped, relationship, mapped_column
 from ...db import Base
 from ...core.gu.enum import DocumentExigence
 
-class Document(Base):
-	__tablename__ = 'documents'
+class GU_Document(Base):
+	__tablename__ = 'gu_documents'
 
 	id: Mapped[int] = mapped_column(BigInteger, primary_key = True, autoincrement=True)
 	demandestep_id: Mapped[int] = mapped_column(BigInteger, ForeignKey('demandesteps.id', ondelete='CASCADE'), nullable = False)

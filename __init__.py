@@ -13,7 +13,7 @@ from .routes.gu.config_assignation import route as config_assignation_route
 from .routes.gu.demande import route as demande_route
 from .routes.gu.demandestep import route as demandestep_route
 from .routes.gu.demarche import route as demarche_route
-from .routes.gu.document import route as document_route
+from .routes.gu.document import route as gu_document_route
 from .routes.gu.family import route as family_route
 from .routes.gu.profile import route as profile_route
 from .routes.gu.step import route as step_route
@@ -83,11 +83,11 @@ from .routes.um.account_role import route as account_role_route
 from .routes.um.authority import route as authority_route
 from .routes.um.bank import route as bank_route
 from .routes.um.company_info import route as company_info_route
-from .routes.um.contact import route as contact_route
-from .routes.um.document import route as document_route
+from .routes.um.contact import route as um_contact_route
+from .routes.um.document import route as um_document_route
 from .routes.um.filiation import route as filiation_route
 from .routes.um.permission import route as permission_route
-from .routes.um.profile import route as profile_route
+from .routes.um.profile import route as um_profile_route
 
 
 def create_app():
@@ -108,7 +108,7 @@ def create_app():
     app.register_blueprint(demande_route)
     app.register_blueprint(demandestep_route)
     app.register_blueprint(demarche_route)
-    app.register_blueprint(document_route)
+    app.register_blueprint(gu_document_route)
     app.register_blueprint(family_route)
     app.register_blueprint(profile_route)
     app.register_blueprint(step_route)
@@ -174,11 +174,11 @@ def create_app():
     app.register_blueprint(authority_route)
     app.register_blueprint(bank_route)
     app.register_blueprint(company_info_route)
-    app.register_blueprint(contact_route)
-    app.register_blueprint(document_route)
+    app.register_blueprint(um_contact_route)
+    app.register_blueprint(um_document_route)
     app.register_blueprint(filiation_route)
     app.register_blueprint(permission_route)
-    app.register_blueprint(profile_route)
+    app.register_blueprint(um_profile_route)
 
     app.register_error_handler(Exception, handle_error) # type: ignore
 

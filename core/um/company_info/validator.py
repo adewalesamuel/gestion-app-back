@@ -20,7 +20,7 @@ class CompanyInfoValidator(ICompanyInfoValidator):
 		)
 		company_info = CompanyInfoEntity(
 			id=None,
-			account_id=data_to_dict.get('account_id', None),
+			user_id=data_to_dict.get('user_id', None),
 			name=data_to_dict.get('name', None),
 			email=data_to_dict.get('email', None),
 			city=data_to_dict.get('city', None),

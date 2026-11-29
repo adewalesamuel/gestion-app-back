@@ -1,7 +1,7 @@
 import dateutil
 from datetime import datetime
 
-from ....models.um.document import Document
+from ....models.um.document import UM_Document
 from .abstraction import IDocumentFactory
 from .entity import DocumentEntity
 
@@ -9,7 +9,7 @@ class DocumentFactory(IDocumentFactory):
 	def __int__(self):
 		pass
 
-	def entity_to_model(self, document: DocumentEntity) -> Document:
+	def entity_to_model(self, document: DocumentEntity) -> UM_Document:
 		return Document(
 			id=document.id,
 			profile_id=document.profile_id,
@@ -22,7 +22,7 @@ class DocumentFactory(IDocumentFactory):
 			deleted_at=self.parse_str_to_date(document.deleted_at),
 		)
 
-	def model_to_entity(self, model: Document) -> DocumentEntity:
+	def model_to_entity(self, model: UM_Document) -> DocumentEntity:
 		return DocumentEntity(
 			id=model.id,
 			profile_id=model.profile_id,

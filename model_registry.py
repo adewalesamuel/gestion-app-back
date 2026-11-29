@@ -16,7 +16,7 @@ from .models.gu.family import Family
 from .models.gu.article import Article
 from .models.gu.config_assignation import ConfigAssignation
 from .models.gu.validatorstep import ValidatorStep
-from .models.gu.document import Document
+from .models.gu.document import GU_Document
 
 from .models.in_.client import Client
 from .models.in_.navire import Navire
@@ -58,6 +58,7 @@ from .models.re.payment_type_field import PaymentTypeField
 
 from .models.um.user import User
 from .models.um.profile import UM_Profile
+from .models.um.document import UM_Document
 from .models.um.company_info import CompanyInfo
 from .models.um.account_role import AccountRole
 from .models.um.authority import Authority
@@ -94,7 +95,7 @@ Family.demarches = relationship('Demarche', order_by = Demarche.id, back_populat
 
 Family.familys = relationship('Family', order_by = Family.id, back_populates = 'family')
 
-DemandeStep.documents = relationship('Document', order_by = Document.id, back_populates = 'demandestep')
+DemandeStep.documents = relationship('GU_Document', order_by = GU_Document.id, back_populates = 'demandestep')
 
 Category.articles = relationship('Article', order_by = Article.id, back_populates = 'category')
 
@@ -199,6 +200,8 @@ UM_Profile.contacts = relationship('UM_Contact', order_by = UM_Contact.id, back_
 CompanyInfo.contacts = relationship('UM_Contact', order_by = UM_Contact.id, back_populates = 'company_info')
 
 UM_Profile.filiations = relationship('Filiation', order_by = Filiation.id, back_populates = 'profile')
+
+UM_Profile.documents = relationship('UM_Document', order_by = UM_Document.id, back_populates = 'profile')
 
 CompanyInfo.banks = relationship('Bank', order_by = Bank.id, back_populates = 'company_info')
 

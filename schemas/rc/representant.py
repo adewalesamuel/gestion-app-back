@@ -16,7 +16,6 @@ class RepresentantSchema(SQLAlchemySchema):
 		unknown = EXCLUDE
 
 	id = auto_field(dump_only=True)
-	representant_id = auto_field(required=True)
 	fonction = auto_field(
 		validate=validate.Length(max=225),
 		required=True

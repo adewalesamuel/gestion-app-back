@@ -3,7 +3,7 @@ from math import ceil
 from datetime import datetime, timezone
 from sqlalchemy.orm import scoped_session, Session
 
-from ....models.um.document import Document
+from ....models.um.document import UM_Document
 from .abstraction import IDocumentFactory, IDocumentRepository
 from .entity import DocumentEntity
 
@@ -13,7 +13,7 @@ class DocumentRepository(IDocumentRepository):
 		session: scoped_session[Session],
 		factory: IDocumentFactory
 	):
-		self.model = Document
+		self.model = UM_Document
 		self.session = session
 		self.factory = factory
 

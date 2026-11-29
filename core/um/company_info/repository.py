@@ -83,7 +83,7 @@ class CompanyInfoRepository(ICompanyInfoRepository):
 	def save(self, company_info: CompanyInfoEntity) -> CompanyInfoEntity:
 		model = self.model()
 		
-		model.account_id = company_info.account_id or model.account_id
+		model.user_id = company_info.user_id or model.user_id
 		model.name = company_info.name or model.name
 		model.email = company_info.email or model.email
 		model.city = company_info.city or model.city
@@ -113,7 +113,7 @@ class CompanyInfoRepository(ICompanyInfoRepository):
 
 		if model is None: return company_info
 		
-		model.account_id = company_info.account_id or model.account_id
+		model.user_id = company_info.user_id or model.user_id
 		model.name = company_info.name or model.name
 		model.email = company_info.email or model.email
 		model.city = company_info.city or model.city
